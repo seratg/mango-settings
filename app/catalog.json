@@ -1,0 +1,4407 @@
+{
+ "mango": "0.19.1 (b2ddb1a5)",
+ "pages": [
+  {
+   "title": "Layout",
+   "icon": "view-grid-symbolic",
+   "sections": [
+    {
+     "title": "Tags and layouts",
+     "note": "",
+     "options": [
+      "tag_num",
+      "tag_gather",
+      "tag_carousel",
+      "view_current_to_back",
+      "circle_layout"
+     ]
+    },
+    {
+     "title": "Gaps",
+     "note": "",
+     "options": [
+      "gap_inner_horizontal",
+      "gap_inner_vertical",
+      "gap_outer_horizontal",
+      "gap_outer_vertical",
+      "smart_gaps"
+     ]
+    },
+    {
+     "title": "Master-stack",
+     "note": "",
+     "options": [
+      "new_is_master",
+      "default_master_factor",
+      "default_master_count",
+      "center_master_overspread",
+      "center_when_single_stack"
+     ]
+    },
+    {
+     "title": "Scroller",
+     "note": "",
+     "options": [
+      "scroller_default_proportion",
+      "scroller_ignore_proportion_single",
+      "scroller_default_proportion_single",
+      "scroller_proportion_preset",
+      "scroller_structs",
+      "scroller_focus_center",
+      "scroller_prefer_center",
+      "scroller_prefer_overspread",
+      "edge_scroller_pointer_focus",
+      "edge_scroller_focus_allow_speed"
+     ]
+    },
+    {
+     "title": "Dwindle",
+     "note": "",
+     "options": [
+      "dwindle_split_ratio",
+      "dwindle_horizontal_split",
+      "dwindle_vertical_split",
+      "dwindle_smart_split",
+      "dwindle_preserve_split",
+      "dwindle_drop_simple_split",
+      "dwindle_manual_split"
+     ]
+    },
+    {
+     "title": "Monocle and deck",
+     "note": "",
+     "options": [
+      "monocle_tab_mode",
+      "monocle_right_button_close",
+      "monocle_no_border",
+      "monocle_no_gap",
+      "monocle_no_radius",
+      "deck_tab_mode"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Appearance",
+   "icon": "applications-graphics-symbolic",
+   "sections": [
+    {
+     "title": "Borders and corners",
+     "note": "",
+     "options": [
+      "border_px",
+      "border_radius",
+      "no_border_when_single",
+      "no_radius_when_single"
+     ]
+    },
+    {
+     "title": "Opacity and dimming",
+     "note": "",
+     "options": [
+      "focused_opacity",
+      "unfocused_opacity",
+      "dim_enable",
+      "dim_focused_color",
+      "dim_unfocused_color"
+     ]
+    },
+    {
+     "title": "Blur",
+     "note": "",
+     "options": [
+      "blur",
+      "blur_layer",
+      "blur_optimized",
+      "blur_params_radius",
+      "blur_params_num_passes",
+      "blur_params_noise",
+      "blur_params_brightness",
+      "blur_params_contrast",
+      "blur_params_saturation"
+     ]
+    },
+    {
+     "title": "Shadows",
+     "note": "",
+     "options": [
+      "shadows",
+      "shadow_only_floating",
+      "layer_shadows",
+      "shadows_size",
+      "shadows_blur",
+      "shadows_position_x",
+      "shadows_position_y",
+      "shadows_color"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Colors",
+   "icon": "color-select-symbolic",
+   "sections": [
+    {
+     "title": "Window borders",
+     "note": "The color follows the state of the window.",
+     "options": [
+      "focus_color",
+      "border_color",
+      "urgent_color",
+      "maximized_screen_color",
+      "scratchpad_color",
+      "global_color",
+      "overlay_color"
+     ]
+    },
+    {
+     "title": "Background and hints",
+     "note": "",
+     "options": [
+      "root_color",
+      "drop_color",
+      "split_color"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Bars and labels",
+   "icon": "tab-new-symbolic",
+   "sections": [
+    {
+     "title": "Tab bar",
+     "note": "Shown above windows in the monocle and deck layouts.",
+     "options": [
+      "tab_bar_height",
+      "tab_bar_decorate_font_desc",
+      "tab_bar_decorate_fg_color",
+      "tab_bar_decorate_bg_color",
+      "tab_bar_decorate_focus_fg_color",
+      "tab_bar_decorate_focus_bg_color",
+      "tab_bar_decorate_border_color",
+      "tab_bar_decorate_border_width",
+      "tab_bar_decorate_corner_radius",
+      "tab_bar_decorate_padding_x",
+      "tab_bar_decorate_padding_y"
+     ]
+    },
+    {
+     "title": "Group bar",
+     "note": "Shown above grouped windows.",
+     "options": [
+      "always_show_group_bar",
+      "group_bar_height",
+      "group_bar_close_button_enable",
+      "group_bar_button_size",
+      "group_bar_button_margin",
+      "group_bar_button_color",
+      "group_bar_decorate_font_desc",
+      "group_bar_decorate_fg_color",
+      "group_bar_decorate_bg_color",
+      "group_bar_decorate_focus_fg_color",
+      "group_bar_decorate_focus_bg_color",
+      "group_bar_decorate_border_color",
+      "group_bar_decorate_border_width",
+      "group_bar_decorate_corner_radius",
+      "group_bar_decorate_padding_x",
+      "group_bar_decorate_padding_y"
+     ]
+    },
+    {
+     "title": "Title bar",
+     "note": "Shown below the selected window in the window switchers.",
+     "options": [
+      "title_message_bar_height",
+      "title_message_bar_gap",
+      "title_message_bar_decorate_font_desc",
+      "title_message_bar_decorate_fg_color",
+      "title_message_bar_decorate_bg_color",
+      "title_message_bar_decorate_focus_fg_color",
+      "title_message_bar_decorate_focus_bg_color",
+      "title_message_bar_decorate_border_color",
+      "title_message_bar_decorate_border_width",
+      "title_message_bar_decorate_corner_radius",
+      "title_message_bar_decorate_padding_x",
+      "title_message_bar_decorate_padding_y"
+     ]
+    },
+    {
+     "title": "Jump labels",
+     "note": "Letters on the windows in the overview's jump mode.",
+     "options": [
+      "jump_labels",
+      "jump_label_decorate_font_desc",
+      "jump_label_decorate_fg_color",
+      "jump_label_decorate_bg_color",
+      "jump_label_decorate_focus_fg_color",
+      "jump_label_decorate_focus_bg_color",
+      "jump_label_decorate_border_color",
+      "jump_label_decorate_border_width",
+      "jump_label_decorate_corner_radius",
+      "jump_label_decorate_padding_x",
+      "jump_label_decorate_padding_y"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Animations",
+   "icon": "media-playback-start-symbolic",
+   "sections": [
+    {
+     "title": "General",
+     "note": "",
+     "options": [
+      "animations",
+      "layer_animations",
+      "animation_type_open",
+      "animation_type_close",
+      "layer_animation_type_open",
+      "layer_animation_type_close",
+      "tag_animation_direction"
+     ]
+    },
+    {
+     "title": "Fade and zoom",
+     "note": "",
+     "options": [
+      "animation_fade_in",
+      "animation_fade_out",
+      "fade_in_begin_opacity",
+      "fade_out_begin_opacity",
+      "zoom_initial_ratio",
+      "zoom_end_ratio"
+     ]
+    },
+    {
+     "title": "Durations",
+     "note": "In milliseconds.",
+     "options": [
+      "animation_duration_open",
+      "animation_duration_close",
+      "animation_duration_move",
+      "animation_duration_tag",
+      "animation_duration_focus",
+      "animation_duration_workspace_overview_open",
+      "animation_duration_workspace_overview_close",
+      "animation_duration_workspace_overview_move"
+     ]
+    },
+    {
+     "title": "Curves",
+     "note": "A name such as easeOutCubic, or a cubic bezier x1,y1,x2,y2.",
+     "options": [
+      "animation_curve_open",
+      "animation_curve_close",
+      "animation_curve_move",
+      "animation_curve_tag",
+      "animation_curve_focus",
+      "animation_curve_opacity_fade_in",
+      "animation_curve_opacity_fade_out",
+      "animation_curve_workspace_overview_open",
+      "animation_curve_workspace_overview_close",
+      "animation_curve_workspace_overview_move"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Focus and windows",
+   "icon": "focus-windows-symbolic",
+   "sections": [
+    {
+     "title": "Focus",
+     "note": "",
+     "options": [
+      "sloppy_focus",
+      "focus_on_activate",
+      "warp_cursor",
+      "focus_cross_monitor",
+      "focus_cross_tag",
+      "focus_direction_only_zone_overlap"
+     ]
+    },
+    {
+     "title": "Moving and resizing",
+     "note": "",
+     "options": [
+      "exchange_cross_monitor",
+      "drag_tile_to_tile",
+      "drag_tile_small",
+      "enable_floating_snap",
+      "snap_distance",
+      "enable_border_resize",
+      "border_resize_size",
+      "drag_corner",
+      "drag_warp_cursor",
+      "float_full_to_top"
+     ]
+    },
+    {
+     "title": "Scratchpad",
+     "note": "",
+     "options": [
+      "scratchpad_width_ratio",
+      "scratchpad_height_ratio",
+      "single_scratchpad",
+      "scratchpad_cross_monitor"
+     ]
+    },
+    {
+     "title": "Special workspace",
+     "note": "The overlay opened by toggle_special_tag.",
+     "options": [
+      "special_dim",
+      "special_gap_inner_horizontal",
+      "special_gap_inner_vertical",
+      "special_gap_outer_horizontal",
+      "special_gap_outer_vertical",
+      "special_tag_cross_monitor"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Overview",
+   "icon": "view-app-grid-symbolic",
+   "sections": [
+    {
+     "title": "Hot corner",
+     "note": "",
+     "options": [
+      "enable_hotarea",
+      "hotarea_corner",
+      "hotarea_size",
+      "hotarea_disable_on_fullscreen"
+     ]
+    },
+    {
+     "title": "Window overview",
+     "note": "",
+     "options": [
+      "overview_gap_inner",
+      "overview_gap_outer",
+      "overcircle_center_ratio"
+     ]
+    },
+    {
+     "title": "Workspace overview",
+     "note": "",
+     "options": [
+      "workspace_overview_gap",
+      "workspace_overview_border_width",
+      "workspace_overview_focused_dim_opacity",
+      "workspace_overview_unfocused_dim_opacity",
+      "workspace_overview_occupied_keep_seen_tags",
+      "workspace_overview_drag_threshold",
+      "workspace_overview_scroll_direction",
+      "workspace_overview_scroll_ratio",
+      "workspace_overview_drag_scroll_speed",
+      "workspace_overview_scroll_decel_start_interval",
+      "workspace_overview_scroll_decel_gain"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Input",
+   "icon": "input-keyboard-symbolic",
+   "sections": [
+    {
+     "title": "Keyboard",
+     "note": "",
+     "options": [
+      "xkb_rules_layout",
+      "xkb_rules_variant",
+      "xkb_rules_options",
+      "xkb_rules_model",
+      "xkb_rules_rules",
+      "repeat_rate",
+      "repeat_delay",
+      "numlock_on"
+     ]
+    },
+    {
+     "title": "Cursor",
+     "note": "",
+     "options": [
+      "cursor_theme",
+      "cursor_size",
+      "cursor_hide_timeout",
+      "cursor_hide_on_keypress"
+     ]
+    },
+    {
+     "title": "Mouse",
+     "note": "",
+     "options": [
+      "mouse_natural_scrolling",
+      "mouse_accel_profile",
+      "mouse_accel_speed",
+      "mouse_left_handed",
+      "mouse_middle_button_emulation",
+      "axis_scroll_factor",
+      "axis_bind_apply_timeout",
+      "mouse_scroll_method",
+      "mouse_scroll_button",
+      "mouse_click_method",
+      "mouse_send_events_mode"
+     ]
+    },
+    {
+     "title": "Trackpad",
+     "note": "",
+     "options": [
+      "disable_trackpad",
+      "tap_to_click",
+      "tap_and_drag",
+      "drag_lock",
+      "button_map",
+      "trackpad_natural_scrolling",
+      "trackpad_disable_while_typing",
+      "trackpad_accel_profile",
+      "trackpad_accel_speed",
+      "trackpad_scroll_factor",
+      "trackpad_scroll_method",
+      "trackpad_scroll_button",
+      "trackpad_click_method",
+      "trackpad_left_handed",
+      "trackpad_middle_button_emulation",
+      "trackpad_send_events_mode"
+     ]
+    },
+    {
+     "title": "Gestures",
+     "note": "",
+     "options": [
+      "gesture_live",
+      "gesture_swipe_distance",
+      "gesture_swipe_cancel_ratio",
+      "gesture_swipe_min_speed_to_force",
+      "swipe_min_threshold"
+     ]
+    },
+    {
+     "title": "Touch and tablet",
+     "note": "",
+     "options": [
+      "touch_enable",
+      "touch_enable_mouse_emulation",
+      "send_events_mode"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "System",
+   "icon": "preferences-system-symbolic",
+   "sections": [
+    {
+     "title": "Displays",
+     "note": "Resolution, position and scale are monitor rules, see Rules.",
+     "options": [
+      "allow_tearing",
+      "hdr_depth"
+     ]
+    },
+    {
+     "title": "Idle and lock screen",
+     "note": "",
+     "options": [
+      "idle_inhibit_when_fullscreen",
+      "idle_inhibit_ignore_visible",
+      "allow_lock_transparent"
+     ]
+    },
+    {
+     "title": "Compatibility",
+     "note": "",
+     "options": [
+      "allow_shortcuts_inhibit",
+      "disable_middle_paste",
+      "xwayland_persistence",
+      "xwayland_ignore_scale",
+      "sync_obj_enable"
+     ]
+    },
+    {
+     "title": "Config",
+     "note": "",
+     "options": [
+      "auto_reload_config"
+     ]
+    }
+   ]
+  }
+ ],
+ "options": {
+  "animations": {
+   "type": "bool",
+   "desc": "Animate windows when they open, close and move.",
+   "default": "1",
+   "label": "Window animations"
+  },
+  "layer_animations": {
+   "type": "bool",
+   "desc": "Animate layer surfaces such as bars, launchers and notifications.",
+   "default": "0",
+   "label": "Animate bars and launchers"
+  },
+  "animation_type_open": {
+   "type": "enum",
+   "desc": "Style of the opening animation.",
+   "default": null,
+   "choices": [
+    [
+     "slide",
+     "Slide"
+    ],
+    [
+     "zoom",
+     "Zoom"
+    ],
+    [
+     "fade",
+     "Fade"
+    ],
+    [
+     "none",
+     "None"
+    ]
+   ],
+   "label": "Windows open with"
+  },
+  "animation_type_close": {
+   "type": "enum",
+   "desc": "Style of the closing animation.",
+   "default": null,
+   "choices": [
+    [
+     "slide",
+     "Slide"
+    ],
+    [
+     "zoom",
+     "Zoom"
+    ],
+    [
+     "fade",
+     "Fade"
+    ],
+    [
+     "none",
+     "None"
+    ]
+   ],
+   "label": "Windows close with"
+  },
+  "layer_animation_type_open": {
+   "type": "enum",
+   "desc": "Opening animation of layer surfaces.",
+   "default": null,
+   "choices": [
+    [
+     "slide",
+     "Slide"
+    ],
+    [
+     "zoom",
+     "Zoom"
+    ],
+    [
+     "fade",
+     "Fade"
+    ],
+    [
+     "none",
+     "None"
+    ]
+   ],
+   "label": "Launchers open with"
+  },
+  "layer_animation_type_close": {
+   "type": "enum",
+   "desc": "Closing animation of layer surfaces.",
+   "default": null,
+   "choices": [
+    [
+     "slide",
+     "Slide"
+    ],
+    [
+     "zoom",
+     "Zoom"
+    ],
+    [
+     "fade",
+     "Fade"
+    ],
+    [
+     "none",
+     "None"
+    ]
+   ],
+   "label": "Launchers close with"
+  },
+  "animation_fade_in": {
+   "type": "bool",
+   "desc": "Fade windows in when they open.",
+   "default": "1",
+   "label": "Fade in"
+  },
+  "animation_fade_out": {
+   "type": "bool",
+   "desc": "Fade windows out when they close.",
+   "default": "1",
+   "label": "Fade out"
+  },
+  "tag_animation_direction": {
+   "type": "enum",
+   "desc": "Which way tags slide.",
+   "default": "1",
+   "choices": [
+    [
+     "1",
+     "Horizontal"
+    ],
+    [
+     "0",
+     "Vertical"
+    ]
+   ],
+   "label": "Tag switch direction"
+  },
+  "zoom_initial_ratio": {
+   "type": "float",
+   "desc": "Window size at the start of the zoom.",
+   "default": "0.4",
+   "min": 0.1,
+   "max": 1.0,
+   "label": "Zoom in from"
+  },
+  "zoom_end_ratio": {
+   "type": "float",
+   "desc": "Window size at the end of the zoom.",
+   "default": "0.8",
+   "min": 0.1,
+   "max": 1.0,
+   "label": "Zoom out to"
+  },
+  "fade_in_begin_opacity": {
+   "type": "float",
+   "desc": "Opacity at the start of the fade.",
+   "default": "0.5",
+   "min": 0.0,
+   "max": 1.0,
+   "label": "Fade in from"
+  },
+  "fade_out_begin_opacity": {
+   "type": "float",
+   "desc": "Opacity at the start of the fade.",
+   "default": "0.5",
+   "min": 0.0,
+   "max": 1.0,
+   "label": "Fade out from"
+  },
+  "animation_duration_move": {
+   "type": "int",
+   "desc": "Move animation duration (ms)",
+   "default": "500",
+   "min": 0,
+   "max": 3000,
+   "label": "Move"
+  },
+  "animation_duration_open": {
+   "type": "int",
+   "desc": "Open animation duration (ms)",
+   "default": "400",
+   "min": 0,
+   "max": 3000,
+   "label": "Open"
+  },
+  "animation_duration_tag": {
+   "type": "int",
+   "desc": "Tag animation duration (ms)",
+   "default": "300",
+   "min": 0,
+   "max": 3000,
+   "label": "Switch tag"
+  },
+  "animation_duration_close": {
+   "type": "int",
+   "desc": "Close animation duration (ms)",
+   "default": "300",
+   "min": 0,
+   "max": 3000,
+   "label": "Close"
+  },
+  "animation_duration_focus": {
+   "type": "int",
+   "desc": "Focus change (opacity transition) animation duration (ms)",
+   "default": "0",
+   "min": 0,
+   "max": 3000,
+   "label": "Change focus"
+  },
+  "animation_duration_workspace_overview_open": {
+   "type": "int",
+   "desc": "Workspace overview enter duration in milliseconds",
+   "default": "260",
+   "min": 1,
+   "max": 3000,
+   "label": "Workspace overview opens"
+  },
+  "animation_duration_workspace_overview_close": {
+   "type": "int",
+   "desc": "Workspace overview exit duration in milliseconds",
+   "default": "260",
+   "min": 1,
+   "max": 3000,
+   "label": "Workspace overview closes"
+  },
+  "animation_duration_workspace_overview_move": {
+   "type": "int",
+   "desc": "Workspace overview move animation duration in milliseconds",
+   "default": "382",
+   "min": 1,
+   "max": 3000,
+   "label": "Workspace overview moves"
+  },
+  "animation_curve_move": {
+   "type": "curve",
+   "desc": "Move animation curve",
+   "default": "0.46,1,0.29,0.99",
+   "label": "Move"
+  },
+  "animation_curve_open": {
+   "type": "curve",
+   "desc": "Open animation curve",
+   "default": "0.46,1,0.29,0.99",
+   "label": "Open"
+  },
+  "animation_curve_tag": {
+   "type": "curve",
+   "desc": "Tag animation curve",
+   "default": "0.46,1,0.29,0.99",
+   "label": "Switch tag"
+  },
+  "animation_curve_close": {
+   "type": "curve",
+   "desc": "Close animation curve",
+   "default": "0.46,1,0.29,0.99",
+   "label": "Close"
+  },
+  "animation_curve_focus": {
+   "type": "curve",
+   "desc": "Focus animation curve",
+   "default": "0.46,1,0.29,0.99",
+   "label": "Change focus"
+  },
+  "animation_curve_opacity_fade_in": {
+   "type": "curve",
+   "desc": "Open opacity curve",
+   "default": "0.46,1,0.29,0.99",
+   "label": "Fade in"
+  },
+  "animation_curve_opacity_fade_out": {
+   "type": "curve",
+   "desc": "Close opacity curve",
+   "default": "0.5,0.5,0.5,0.5",
+   "label": "Fade out"
+  },
+  "animation_curve_workspace_overview_open": {
+   "type": "curve",
+   "desc": "Workspace overview enter named easing or cubic-bezier value",
+   "default": "0.333333,1,0.666667,1",
+   "label": "Workspace overview opens"
+  },
+  "animation_curve_workspace_overview_close": {
+   "type": "curve",
+   "desc": "Workspace overview exit named easing or cubic-bezier value",
+   "default": "0.333333,1,0.666667,1",
+   "label": "Workspace overview closes"
+  },
+  "animation_curve_workspace_overview_move": {
+   "type": "curve",
+   "desc": "Workspace overview scrolling and layout-change named easing or cubic-bezier value",
+   "default": "0.26,0.99,0.26,1",
+   "label": "Workspace overview moves"
+  },
+  "scroller_structs": {
+   "type": "int",
+   "desc": "Space kept free at the sides for a full-width window.",
+   "default": "20",
+   "min": 0,
+   "max": 200,
+   "label": "Side margin"
+  },
+  "scroller_default_proportion": {
+   "type": "float",
+   "desc": "Default width proportion for new windows.",
+   "default": "0.9",
+   "min": 0.1,
+   "max": 1.0,
+   "label": "Window width"
+  },
+  "scroller_default_proportion_single": {
+   "type": "float",
+   "desc": "Only used when \"Full width for a single window\" is off.",
+   "default": "1",
+   "min": 0.1,
+   "max": 1.0,
+   "label": "Width of a single window"
+  },
+  "scroller_ignore_proportion_single": {
+   "type": "bool",
+   "desc": "Ignore the width setting below while only one window is open.",
+   "default": "1",
+   "label": "Full width for a single window"
+  },
+  "scroller_focus_center": {
+   "type": "bool",
+   "desc": "Keep the focused window in the middle of the screen.",
+   "default": "0",
+   "label": "Always center the focused window"
+  },
+  "scroller_prefer_center": {
+   "type": "bool",
+   "desc": "Center focused window only if it was outside the view.",
+   "default": "0",
+   "label": "Center when coming into view"
+  },
+  "scroller_prefer_overspread": {
+   "type": "bool",
+   "desc": "Allow windows to overspread when there's extra space.",
+   "default": "1",
+   "label": "Fill leftover space"
+  },
+  "edge_scroller_pointer_focus": {
+   "type": "bool",
+   "desc": "Focus windows even if partially off-screen.",
+   "default": "1",
+   "label": "Focus partly hidden windows by pointer"
+  },
+  "edge_scroller_focus_allow_speed": {
+   "type": "float",
+   "desc": "Allow pointer focus to happen if the pointer moves at a speed greater than this value.",
+   "default": "0",
+   "min": 0.0,
+   "max": 1000.0,
+   "label": "Minimum pointer speed for that"
+  },
+  "focus_cross_monitor": {
+   "type": "bool",
+   "desc": "Allow directional focus to cross monitor boundaries. When disabled, left/right directional focus cycles the focus stack in the monocle layout; when enabled, it performs regular directional focus across monitors.",
+   "default": "0",
+   "label": "Directional focus crosses monitors"
+  },
+  "focus_direction_only_zone_overlap": {
+   "type": "bool",
+   "desc": "Directional focus skips windows that don't overlap the current one on the other axis.",
+   "default": "1",
+   "label": "Only focus windows directly beside"
+  },
+  "exchange_cross_monitor": {
+   "type": "bool",
+   "desc": "Allow the exchange_client and move_client dispatchers to reach across monitor boundaries. With exchange_client the two windows swap monitors; with move_client the window moves onto the monitor holding the neighbor (or lying in the move direction when there is none) and is inserted in front of or behind that neighbor instead of swapping with it. While disabled, both dispatchers keep the windows on the current monitor.",
+   "default": "0",
+   "label": "Move and swap across monitors"
+  },
+  "scratchpad_cross_monitor": {
+   "type": "bool",
+   "desc": "Share the scratchpad pool across all monitors.",
+   "default": "0",
+   "label": "Share across monitors"
+  },
+  "special_tag_cross_monitor": {
+   "type": "bool",
+   "desc": "Opening it brings the special windows of other monitors along.",
+   "default": "0",
+   "label": "Share across monitors"
+  },
+  "focus_cross_tag": {
+   "type": "bool",
+   "desc": "Allow directional focus to cross into other tags.",
+   "default": "0",
+   "label": "Directional focus crosses tags"
+  },
+  "view_current_to_back": {
+   "type": "bool",
+   "desc": "Pressing the key of the tag you are on returns to the previous tag.",
+   "default": "0",
+   "label": "Current tag key goes back"
+  },
+  "blur": {
+   "type": "bool",
+   "desc": "Enable blur for windows.",
+   "default": "0",
+   "label": "Blur behind windows"
+  },
+  "blur_layer": {
+   "type": "bool",
+   "desc": "Enable blur for layer surfaces (like bars/docks).",
+   "default": "0",
+   "label": "Blur behind bars and launchers"
+  },
+  "blur_optimized": {
+   "type": "bool",
+   "desc": "Uses far less GPU. Recommended.",
+   "default": "1",
+   "label": "Cache the blurred wallpaper"
+  },
+  "border_radius": {
+   "type": "int",
+   "desc": "Window corner radius in pixels.",
+   "default": "0",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Corner radius"
+  },
+  "blur_params_num_passes": {
+   "type": "int",
+   "desc": "Number of passes. Higher = smoother but more expensive.",
+   "default": "1",
+   "min": 0,
+   "max": 6,
+   "label": "Passes"
+  },
+  "blur_params_radius": {
+   "type": "int",
+   "desc": "The strength (radius) of the blur.",
+   "default": "5",
+   "min": 0,
+   "max": 20,
+   "label": "Strength"
+  },
+  "blur_params_noise": {
+   "type": "float",
+   "desc": "Blur noise level.",
+   "default": "0.02",
+   "min": 0.0,
+   "max": 1.0,
+   "label": "Noise"
+  },
+  "blur_params_brightness": {
+   "type": "float",
+   "desc": "Blur brightness adjustment.",
+   "default": "0.9",
+   "min": 0.2,
+   "max": 2,
+   "label": "Brightness"
+  },
+  "blur_params_contrast": {
+   "type": "float",
+   "desc": "Blur contrast adjustment.",
+   "default": "0.9",
+   "min": 0.2,
+   "max": 2,
+   "label": "Contrast"
+  },
+  "blur_params_saturation": {
+   "type": "float",
+   "desc": "Blur saturation adjustment.",
+   "default": "1.2",
+   "min": 0.0,
+   "max": 2.0,
+   "label": "Saturation"
+  },
+  "shadows": {
+   "type": "bool",
+   "desc": "Enable shadows.",
+   "default": "0",
+   "label": "Window shadows"
+  },
+  "shadow_only_floating": {
+   "type": "bool",
+   "desc": "Only draw shadows for floating windows (saves performance).",
+   "default": "1",
+   "label": "Only for floating windows"
+  },
+  "layer_shadows": {
+   "type": "bool",
+   "desc": "Enable shadows for layer surfaces.",
+   "default": "0",
+   "label": "Shadows for bars and launchers"
+  },
+  "shadows_size": {
+   "type": "int",
+   "desc": "Size of the shadow.",
+   "default": "10",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Size"
+  },
+  "shadows_blur": {
+   "type": "float",
+   "desc": "Shadow blur amount.",
+   "default": "15",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Softness"
+  },
+  "shadows_position_x": {
+   "type": "int",
+   "desc": "Shadow X offset.",
+   "default": "0",
+   "min": -1000.0,
+   "max": 1000.0,
+   "label": "Horizontal offset"
+  },
+  "shadows_position_y": {
+   "type": "int",
+   "desc": "Shadow Y offset.",
+   "default": "0",
+   "min": -1000.0,
+   "max": 1000.0,
+   "label": "Vertical offset"
+  },
+  "single_scratchpad": {
+   "type": "bool",
+   "desc": "Only allow one scratchpad (named or standard) to be visible at a time.",
+   "default": "1",
+   "label": "One scratchpad at a time"
+  },
+  "xwayland_persistence": {
+   "type": "bool",
+   "desc": "Keep XWayland running even when no X11 apps are open (reduces startup lag).",
+   "default": "1",
+   "label": "Keep XWayland running"
+  },
+  "xwayland_ignore_scale": {
+   "type": "bool",
+   "desc": "Sharp but small on scaled monitors.",
+   "default": "0",
+   "label": "Don't scale XWayland apps"
+  },
+  "sync_obj_enable": {
+   "type": "bool",
+   "desc": "Enable drm_syncobj timeline support (helps with gaming stutter/lag). Requires restart.",
+   "default": "1",
+   "label": "Explicit sync"
+  },
+  "tag_carousel": {
+   "type": "bool",
+   "desc": "Enable tag carousel (cycling through tags).",
+   "default": "0",
+   "label": "Wrap around at the last tag"
+  },
+  "allow_tearing": {
+   "type": "enum",
+   "desc": "Lower latency in games at the cost of torn frames.",
+   "default": "0",
+   "choices": [
+    [
+     "0",
+     "Off"
+    ],
+    [
+     "1",
+     "On"
+    ],
+    [
+     "2",
+     "Only fullscreen"
+    ]
+   ],
+   "label": "Tearing"
+  },
+  "hdr_depth": {
+   "type": "enum",
+   "desc": "Used when a monitor rule turns on HDR.",
+   "default": "2",
+   "choices": [
+    [
+     "0",
+     "Default"
+    ],
+    [
+     "1",
+     "8 bit"
+    ],
+    [
+     "2",
+     "10 bit"
+    ]
+   ],
+   "label": "HDR color depth"
+  },
+  "allow_shortcuts_inhibit": {
+   "type": "bool",
+   "desc": "Virtual machines and remote desktops can then receive your keybinds.",
+   "default": "1",
+   "label": "Apps may capture shortcuts"
+  },
+  "disable_middle_paste": {
+   "type": "bool",
+   "desc": "Disable middle-click paste by turning off the whole primary selection. Only affects Wayland apps; X11 apps are unaffected. Restart apps after re-enabling.",
+   "default": "0",
+   "label": "No middle-click paste"
+  },
+  "allow_lock_transparent": {
+   "type": "bool",
+   "desc": "Allow the lock screen to be transparent.",
+   "default": "0",
+   "label": "Transparent lock screen"
+  },
+  "auto_reload_config": {
+   "type": "bool",
+   "desc": "Watch the main config file and every source/source_optional file, then reload immediately after any of them changes.",
+   "default": "1",
+   "label": "Reload on save"
+  },
+  "no_border_when_single": {
+   "type": "bool",
+   "desc": "Remove window borders when only one window is visible on the tag.",
+   "default": "0",
+   "label": "No border for a single window"
+  },
+  "no_radius_when_single": {
+   "type": "bool",
+   "desc": "Disable radius if only one window is visible.",
+   "default": "0",
+   "label": "No rounded corners for a single window"
+  },
+  "monocle_no_border": {
+   "type": "bool",
+   "desc": "Remove window borders from tiled windows (including maximized ones) while the monocle layout is active.",
+   "default": "0",
+   "label": "No borders in monocle"
+  },
+  "monocle_no_gap": {
+   "type": "bool",
+   "desc": "Remove gaps around tiled windows (including maximized ones) while the monocle layout is active.",
+   "default": "0",
+   "label": "No gaps in monocle"
+  },
+  "monocle_no_radius": {
+   "type": "bool",
+   "desc": "Remove window corner radii (including maximized ones) while the monocle layout is active.",
+   "default": "0",
+   "label": "No rounded corners in monocle"
+  },
+  "snap_distance": {
+   "type": "int",
+   "desc": "Max distance (pixels) to trigger floating snap.",
+   "default": "30",
+   "min": 0,
+   "max": 200,
+   "label": "Snap distance"
+  },
+  "enable_floating_snap": {
+   "type": "bool",
+   "desc": "Snap floating windows to edges or other windows.",
+   "default": "0",
+   "label": "Snap floating windows"
+  },
+  "float_full_to_top": {
+   "type": "bool",
+   "desc": "They can then cover each other. Off: floating windows stay below fullscreen ones.",
+   "default": "0",
+   "label": "Fullscreen and floating share a layer"
+  },
+  "drag_tile_to_tile": {
+   "type": "bool",
+   "desc": "Allow dragging a tiled window onto another to swap their positions.",
+   "default": "1",
+   "label": "Swap tiled windows by dragging"
+  },
+  "drag_tile_small": {
+   "type": "bool",
+   "desc": "Allow dragging a tiled window temporarily to small size.",
+   "default": "1",
+   "label": "Shrink tiled windows while dragging"
+  },
+  "swipe_min_threshold": {
+   "type": "int",
+   "desc": "Minimum swipe threshold when use gesture.",
+   "default": "1",
+   "min": 1.0,
+   "max": 1000.0,
+   "label": "Minimum swipe"
+  },
+  "gesture_live": {
+   "type": "bool",
+   "desc": "Tag, focus and overview gestures move along. Off: they act on release.",
+   "default": "1",
+   "label": "Follow the fingers"
+  },
+  "gesture_swipe_distance": {
+   "type": "int",
+   "desc": "Finger travel (px) that corresponds to one full page transition.",
+   "default": "300",
+   "min": 32.0,
+   "max": 4096.0,
+   "label": "Swipe distance"
+  },
+  "gesture_swipe_cancel_ratio": {
+   "type": "float",
+   "desc": "Releasing after the last page was dragged past this fraction commits it; below it, the transition animates back.",
+   "default": "0.5",
+   "min": 0.05,
+   "max": 0.95,
+   "label": "Commit after"
+  },
+  "gesture_swipe_min_speed_to_force": {
+   "type": "float",
+   "desc": "Average per-event speed (px) that forces a commit even below the cancel ratio (for quick flicks).",
+   "default": "10",
+   "min": 0,
+   "max": 1000,
+   "label": "Flick speed"
+  },
+  "focused_opacity": {
+   "type": "float",
+   "desc": "Opacity for the active window (0.0 - 1.0).",
+   "default": "1",
+   "min": 0.3,
+   "max": 1,
+   "label": "Focused window opacity"
+  },
+  "unfocused_opacity": {
+   "type": "float",
+   "desc": "Opacity for inactive windows (0.0 - 1.0).",
+   "default": "1",
+   "min": 0.3,
+   "max": 1,
+   "label": "Other windows' opacity"
+  },
+  "xkb_rules_rules": {
+   "type": "text",
+   "desc": "XKB rules file (e.g., evdev, base). Usually auto-detected.",
+   "default": null,
+   "confirm": true,
+   "label": "Rules file"
+  },
+  "xkb_rules_model": {
+   "type": "text",
+   "desc": "Keyboard model (e.g., pc104, macbook).",
+   "default": null,
+   "confirm": true,
+   "label": "Model"
+  },
+  "xkb_rules_layout": {
+   "type": "text",
+   "desc": "Keyboard layout code (e.g., us, de, us,de).",
+   "default": null,
+   "confirm": true,
+   "label": "Layouts"
+  },
+  "xkb_rules_variant": {
+   "type": "text",
+   "desc": "Layout variant (e.g., dvorak, colemak, intl).",
+   "default": null,
+   "confirm": true,
+   "label": "Variants"
+  },
+  "xkb_rules_options": {
+   "type": "text",
+   "desc": "XKB options (e.g., caps:escape, ctrl:nocaps).",
+   "default": null,
+   "confirm": true,
+   "label": "Options"
+  },
+  "scroller_proportion_preset": {
+   "type": "text",
+   "desc": "Widths that switch_proportion_preset cycles through, separated by commas.",
+   "default": "0.5,0.8,1.0",
+   "label": "Width presets"
+  },
+  "circle_layout": {
+   "type": "layouts",
+   "desc": "What switch_layout steps through. Without a selection it uses all of them.",
+   "default": null,
+   "label": "Layouts to cycle through"
+  },
+  "new_is_master": {
+   "type": "bool",
+   "desc": "New windows become the master window.",
+   "default": "1",
+   "label": "New window becomes master"
+  },
+  "default_master_factor": {
+   "type": "float",
+   "desc": "The split ratio between master and stack areas.",
+   "default": "0.55",
+   "min": 0.1,
+   "max": 0.9,
+   "label": "Master size"
+  },
+  "default_master_count": {
+   "type": "int",
+   "desc": "Number of allowed master windows.",
+   "default": "1",
+   "min": 1.0,
+   "max": 1000.0,
+   "label": "Master windows"
+  },
+  "tag_num": {
+   "type": "int",
+   "desc": "Number of tags/workspaces (1–31). On config reload, clients on tags beyond this count are moved to the last tag.",
+   "default": "9",
+   "min": 1.0,
+   "max": 31.0,
+   "label": "Number of tags"
+  },
+  "tag_gather": {
+   "type": "bool",
+   "desc": "When 1, occupied tags are compacted to consecutive tags starting at 1, eliminating gaps. For example, with windows on tags 1, 3 and 9, they move to 1, 2 and 3, and the current view follows.",
+   "default": "0",
+   "label": "Close gaps between tags"
+  },
+  "center_master_overspread": {
+   "type": "bool",
+   "desc": "In center_tile, the master fills the screen while there is no stack.",
+   "default": "0",
+   "label": "Center tile: full width without a stack"
+  },
+  "center_when_single_stack": {
+   "type": "bool",
+   "desc": "In center_tile, center the master even with a single stack window.",
+   "default": "1",
+   "label": "Center tile: keep master centered"
+  },
+  "dwindle_vertical_split": {
+   "type": "enum",
+   "desc": "Where the new window goes.",
+   "default": "1",
+   "choices": [
+    [
+     "0",
+     "Pointer side"
+    ],
+    [
+     "1",
+     "Below"
+    ],
+    [
+     "2",
+     "Above"
+    ]
+   ],
+   "label": "New window in stacked splits"
+  },
+  "dwindle_horizontal_split": {
+   "type": "enum",
+   "desc": "Where the new window goes.",
+   "default": "1",
+   "choices": [
+    [
+     "0",
+     "Pointer side"
+    ],
+    [
+     "1",
+     "Right"
+    ],
+    [
+     "2",
+     "Left"
+    ]
+   ],
+   "label": "New window in side-by-side splits"
+  },
+  "dwindle_preserve_split": {
+   "type": "bool",
+   "desc": "Keep the sibling's split orientation when a window is closed.",
+   "default": "0",
+   "label": "Keep split direction on close"
+  },
+  "dwindle_smart_split": {
+   "type": "bool",
+   "desc": "Pick the split axis from the cursor's position inside the focused window. The new window appears on the cursor's side.",
+   "default": "0",
+   "label": "Split where the pointer is"
+  },
+  "dwindle_drop_simple_split": {
+   "type": "bool",
+   "desc": "When dragging a window: two drop zones instead of four quadrants.",
+   "default": "1",
+   "label": "Simple drop preview"
+  },
+  "dwindle_manual_split": {
+   "type": "bool",
+   "desc": "Choose the direction yourself with the dwindle_split_* actions.",
+   "default": "0",
+   "label": "Split manually"
+  },
+  "dwindle_split_ratio": {
+   "type": "float",
+   "desc": "Share of the space for new splits.",
+   "default": "0.5",
+   "min": 0.05,
+   "max": 0.95,
+   "label": "Split ratio"
+  },
+  "hotarea_size": {
+   "type": "int",
+   "desc": "Width and height of the hot-area trigger in pixels.",
+   "default": "10",
+   "min": 1,
+   "max": 200,
+   "label": "Size"
+  },
+  "hotarea_corner": {
+   "type": "enum",
+   "desc": "Which corner triggers it.",
+   "default": "2",
+   "choices": [
+    [
+     "0",
+     "Top left"
+    ],
+    [
+     "1",
+     "Top right"
+    ],
+    [
+     "2",
+     "Bottom left"
+    ],
+    [
+     "3",
+     "Bottom right"
+    ]
+   ],
+   "label": "Corner"
+  },
+  "enable_hotarea": {
+   "type": "bool",
+   "desc": "Move the pointer into the corner to open the overview.",
+   "default": "0",
+   "label": "Open the overview from a corner"
+  },
+  "hotarea_disable_on_fullscreen": {
+   "type": "bool",
+   "desc": "Do not trigger the hot area while a fullscreen window is focused.",
+   "default": "1",
+   "label": "Off while in fullscreen"
+  },
+  "overview_gap_inner": {
+   "type": "int",
+   "desc": "Gap between cards.",
+   "default": "5",
+   "min": 0,
+   "max": 200,
+   "label": "Between windows"
+  },
+  "overview_gap_outer": {
+   "type": "int",
+   "desc": "Gap between the card grid and the monitor edges.",
+   "default": "30",
+   "min": 0,
+   "max": 200,
+   "label": "At screen edges"
+  },
+  "workspace_overview_focused_dim_opacity": {
+   "type": "float",
+   "desc": "Black overlay opacity on the selected workspace preview.",
+   "default": "0",
+   "min": 0.0,
+   "max": 1.0,
+   "label": "Dim the selected preview"
+  },
+  "workspace_overview_unfocused_dim_opacity": {
+   "type": "float",
+   "desc": "Black overlay opacity on unselected workspace previews.",
+   "default": "0.2",
+   "min": 0.0,
+   "max": 1.0,
+   "label": "Dim other previews"
+  },
+  "workspace_overview_border_width": {
+   "type": "int",
+   "desc": "Width of each workspace preview border and its inset around the preview texture.",
+   "default": "2",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Border width"
+  },
+  "workspace_overview_gap": {
+   "type": "int",
+   "desc": "Gap between workspace preview cards.",
+   "default": "5",
+   "min": 0,
+   "max": 200,
+   "label": "Between previews"
+  },
+  "workspace_overview_drag_threshold": {
+   "type": "int",
+   "desc": "Pointer distance required before a click becomes a window drag.",
+   "default": "5",
+   "min": 0.0,
+   "max": 1000.0,
+   "label": "Drag threshold"
+  },
+  "workspace_overview_occupied_keep_seen_tags": {
+   "type": "bool",
+   "desc": "Keep tags seen at open or through view_ while the overview is open. Kept previews remain even if empty.",
+   "default": "1",
+   "label": "Keep visited empty tags"
+  },
+  "workspace_overview_scroll_direction": {
+   "type": "enum",
+   "desc": "Direction of the strip in the scrolling variants.",
+   "default": "vertical",
+   "choices": [
+    [
+     "vertical",
+     "Vertical"
+    ],
+    [
+     "horizontal",
+     "Horizontal"
+    ]
+   ],
+   "label": "Scroll direction"
+  },
+  "workspace_overview_scroll_ratio": {
+   "type": "float",
+   "desc": "Maximum workspace preview size relative to the monitor in scrolling mode.–1.0.",
+   "default": "0.8",
+   "min": 0.1,
+   "max": 1.0,
+   "label": "Preview size when scrolling"
+  },
+  "workspace_overview_drag_scroll_speed": {
+   "type": "float",
+   "desc": "Automatic edge-scroll speed while dragging a window, in workspace strides per second.–10.0.",
+   "default": "1.5",
+   "min": 0.1,
+   "max": 10.0,
+   "label": "Edge scroll speed"
+  },
+  "workspace_overview_scroll_decel_start_interval": {
+   "type": "int",
+   "desc": "Interval between scroll events in ms. Faster ones are slowed down.",
+   "default": "50",
+   "min": 1.0,
+   "max": 1000.0,
+   "label": "Slow down fast scrolling below"
+  },
+  "workspace_overview_scroll_decel_gain": {
+   "type": "float",
+   "desc": "Deceleration strength. Lower values are slower; 1.0 disables deceleration.–1.0.",
+   "default": "0.5",
+   "min": 0.0,
+   "max": 1.0,
+   "label": "Slowdown factor"
+  },
+  "overcircle_center_ratio": {
+   "type": "float",
+   "desc": "Width of the centered window in the overcircle switcher, as share of the screen.",
+   "default": "0.5",
+   "min": 0.1,
+   "max": 0.9,
+   "label": "Selected window size"
+  },
+  "jump_labels": {
+   "type": "text",
+   "desc": "Used in this order. More letters allow more labelled windows.",
+   "default": "HJKLASDFGQWERTYUIOPZXCVBNM",
+   "label": "Letters"
+  },
+  "cursor_hide_timeout": {
+   "type": "int",
+   "desc": "Seconds without movement. 0 never hides it.",
+   "default": "0",
+   "min": 0.0,
+   "max": 36000.0,
+   "label": "Hide after"
+  },
+  "cursor_hide_on_keypress": {
+   "type": "bool",
+   "desc": "Hide the cursor on keypress.",
+   "default": "0",
+   "label": "Hide while typing"
+  },
+  "axis_bind_apply_timeout": {
+   "type": "int",
+   "desc": "Timeout in milliseconds for repeated axisbind actions.",
+   "default": "100",
+   "min": 0.0,
+   "max": 1000.0,
+   "label": "Pause between scroll binds"
+  },
+  "focus_on_activate": {
+   "type": "bool",
+   "desc": "Automatically focus windows when they request activation.",
+   "default": "1",
+   "label": "Focus windows that ask for it"
+  },
+  "numlock_on": {
+   "type": "bool",
+   "desc": "Enable NumLock on startup.",
+   "default": "0",
+   "label": "NumLock on at start"
+  },
+  "idle_inhibit_ignore_visible": {
+   "type": "bool",
+   "desc": "Allow invisible clients (e.g., background audio players) to inhibit idle.",
+   "default": "0",
+   "label": "Hidden windows can keep it awake"
+  },
+  "idle_inhibit_when_fullscreen": {
+   "type": "bool",
+   "desc": "Keep idle inhibited while a fullscreen window is focused.",
+   "default": "0",
+   "label": "Stay awake in fullscreen"
+  },
+  "sloppy_focus": {
+   "type": "bool",
+   "desc": "Focus follows the mouse cursor.",
+   "default": "1",
+   "label": "Focus follows the mouse"
+  },
+  "warp_cursor": {
+   "type": "bool",
+   "desc": "Warp the cursor to the center of the window when focus changes via keyboard.",
+   "default": "1",
+   "label": "Move pointer to the focused window"
+  },
+  "drag_corner": {
+   "type": "enum",
+   "desc": "Which corner follows the pointer when resizing with a mouse bind.",
+   "default": "3",
+   "choices": [
+    [
+     "0",
+     "Top left"
+    ],
+    [
+     "1",
+     "Top right"
+    ],
+    [
+     "2",
+     "Bottom left"
+    ],
+    [
+     "3",
+     "Bottom right"
+    ],
+    [
+     "4",
+     "Nearest to the pointer"
+    ]
+   ],
+   "label": "Corner used for resizing"
+  },
+  "drag_warp_cursor": {
+   "type": "bool",
+   "desc": "Jump to the corner when resizing with a mouse bind starts.",
+   "default": "1",
+   "label": "Move pointer to that corner"
+  },
+  "enable_border_resize": {
+   "type": "bool",
+   "desc": "Change the cursor when hovering a window border and start an interactive resize with a plain left click, like sway. Floating windows expose every edge; tiled windows only expose edges shared with a neighbor.",
+   "default": "1",
+   "label": "Resize by dragging the border"
+  },
+  "border_resize_size": {
+   "type": "int",
+   "desc": "In pixels, measured inward. 0 uses the border width.",
+   "default": "10",
+   "min": 0.0,
+   "max": 50.0,
+   "label": "Border grab width"
+  },
+  "smart_gaps": {
+   "type": "bool",
+   "desc": "Disable gaps when only one window is present.",
+   "default": "0",
+   "label": "No gaps for a single window"
+  },
+  "monocle_tab_mode": {
+   "type": "bool",
+   "desc": "Auto merge stacked windows into a tab in monocle layout.",
+   "default": "1",
+   "label": "Tab bar in monocle"
+  },
+  "monocle_right_button_close": {
+   "type": "bool",
+   "desc": "Right click on the tab bar closes that window.",
+   "default": "0",
+   "label": "Right click on a tab closes it"
+  },
+  "deck_tab_mode": {
+   "type": "bool",
+   "desc": "Auto merge stack area windows into a tab in deck layout.",
+   "default": "1",
+   "label": "Tab bar in deck"
+  },
+  "repeat_rate": {
+   "type": "int",
+   "desc": "How many times a key repeats per second.",
+   "default": "25",
+   "min": 5,
+   "max": 100,
+   "label": "Repeat rate"
+  },
+  "repeat_delay": {
+   "type": "int",
+   "desc": "Delay (ms) before a held key starts repeating.",
+   "default": "600",
+   "min": 100,
+   "max": 2000,
+   "label": "Repeat delay"
+  },
+  "disable_trackpad": {
+   "type": "bool",
+   "desc": "Set to 1 to disable the trackpad entirely.",
+   "default": "0",
+   "confirm": true,
+   "label": "Turn off the trackpad"
+  },
+  "touch_enable": {
+   "type": "bool",
+   "desc": "Turn touchscreen support on.",
+   "default": "1",
+   "confirm": true,
+   "label": "Touchscreen"
+  },
+  "touch_enable_mouse_emulation": {
+   "type": "bool",
+   "desc": "For apps that don't support touch.",
+   "default": "0",
+   "label": "Touch acts as mouse"
+  },
+  "tap_to_click": {
+   "type": "bool",
+   "desc": "Tap to trigger a left click.",
+   "default": "1",
+   "label": "Tap to click"
+  },
+  "tap_and_drag": {
+   "type": "bool",
+   "desc": "Tap and hold to drag items.",
+   "default": "1",
+   "label": "Tap and drag"
+  },
+  "drag_lock": {
+   "type": "bool",
+   "desc": "Keep dragging when the finger is lifted briefly.",
+   "default": "1",
+   "label": "Drag lock"
+  },
+  "mouse_natural_scrolling": {
+   "type": "bool",
+   "desc": "Invert scrolling direction.",
+   "default": "0",
+   "label": "Natural scrolling"
+  },
+  "trackpad_natural_scrolling": {
+   "type": "bool",
+   "desc": "Invert scrolling direction (natural scrolling).",
+   "default": "0",
+   "label": "Natural scrolling"
+  },
+  "cursor_size": {
+   "type": "int",
+   "desc": "In pixels.",
+   "default": "24",
+   "min": 12,
+   "max": 128,
+   "label": "Size"
+  },
+  "cursor_theme": {
+   "type": "text",
+   "desc": "Name of an installed cursor theme.",
+   "default": null,
+   "label": "Theme"
+  },
+  "group_bar_decorate_font_desc": {
+   "type": "font",
+   "desc": "Font set.",
+   "default": "monospace Bold 13",
+   "label": "Font"
+  },
+  "group_bar_decorate_fg_color": {
+   "type": "color",
+   "desc": "Text color.",
+   "default": "0xc0caf5ff",
+   "label": "Text"
+  },
+  "group_bar_decorate_bg_color": {
+   "type": "color",
+   "desc": "Background color.",
+   "default": "0x1d2021ff",
+   "label": "Background"
+  },
+  "group_bar_decorate_focus_fg_color": {
+   "type": "color",
+   "desc": "Text color for focus.",
+   "default": "0x9ece6aff",
+   "label": "Text, focused"
+  },
+  "group_bar_decorate_focus_bg_color": {
+   "type": "color",
+   "desc": "Background color for focus.",
+   "default": "0x3c3836ff",
+   "label": "Background, focused"
+  },
+  "group_bar_decorate_border_color": {
+   "type": "color",
+   "desc": "Border color.",
+   "default": "0x3b4261ff",
+   "label": "Border"
+  },
+  "group_bar_decorate_border_width": {
+   "type": "int",
+   "desc": "Border width.",
+   "default": "4",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Border width"
+  },
+  "group_bar_decorate_corner_radius": {
+   "type": "int",
+   "desc": "Corner radius.",
+   "default": "5",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Corner radius"
+  },
+  "group_bar_decorate_padding_x": {
+   "type": "int",
+   "desc": "Horizontal padding.",
+   "default": "0",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Horizontal padding"
+  },
+  "group_bar_decorate_padding_y": {
+   "type": "int",
+   "desc": "Vertical padding.",
+   "default": "0",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Vertical padding"
+  },
+  "title_message_bar_decorate_font_desc": {
+   "type": "font",
+   "desc": "Font description.",
+   "default": "monospace Bold 13",
+   "label": "Font"
+  },
+  "title_message_bar_decorate_fg_color": {
+   "type": "color",
+   "desc": "Text color.",
+   "default": "0xc0caf5ff",
+   "label": "Text"
+  },
+  "title_message_bar_decorate_bg_color": {
+   "type": "color",
+   "desc": "Background color.",
+   "default": "0x1d2021ff",
+   "label": "Background"
+  },
+  "title_message_bar_decorate_focus_fg_color": {
+   "type": "color",
+   "desc": "Text color while focused.",
+   "default": "0x9ece6aff",
+   "label": "Text, focused"
+  },
+  "title_message_bar_decorate_focus_bg_color": {
+   "type": "color",
+   "desc": "Background color while focused.",
+   "default": "0x3c3836ff",
+   "label": "Background, focused"
+  },
+  "title_message_bar_decorate_border_color": {
+   "type": "color",
+   "desc": "Border color.",
+   "default": "0x3b4261ff",
+   "label": "Border"
+  },
+  "title_message_bar_decorate_border_width": {
+   "type": "int",
+   "desc": "Border width.",
+   "default": "0",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Border width"
+  },
+  "title_message_bar_decorate_corner_radius": {
+   "type": "int",
+   "desc": "Corner radius.",
+   "default": "15",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Corner radius"
+  },
+  "title_message_bar_decorate_padding_x": {
+   "type": "int",
+   "desc": "Horizontal padding.",
+   "default": "0",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Horizontal padding"
+  },
+  "title_message_bar_decorate_padding_y": {
+   "type": "int",
+   "desc": "Vertical padding.",
+   "default": "0",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Vertical padding"
+  },
+  "tab_bar_decorate_font_desc": {
+   "type": "font",
+   "desc": "Not scaled to the bar, so a low bar needs a small font.",
+   "default": "monospace Bold 13",
+   "label": "Font"
+  },
+  "tab_bar_decorate_fg_color": {
+   "type": "color",
+   "desc": "Text color.",
+   "default": "0xc0caf5ff",
+   "label": "Text"
+  },
+  "tab_bar_decorate_bg_color": {
+   "type": "color",
+   "desc": "Background color.",
+   "default": "0x1d2021ff",
+   "label": "Background"
+  },
+  "tab_bar_decorate_focus_fg_color": {
+   "type": "color",
+   "desc": "Text color for focus.",
+   "default": "0x7aa2f7ff",
+   "label": "Text, focused"
+  },
+  "tab_bar_decorate_focus_bg_color": {
+   "type": "color",
+   "desc": "Background color for focus.",
+   "default": "0x3c3836ff",
+   "label": "Background, focused"
+  },
+  "tab_bar_decorate_border_color": {
+   "type": "color",
+   "desc": "Border color.",
+   "default": "0x3b4261ff",
+   "label": "Border"
+  },
+  "tab_bar_decorate_border_width": {
+   "type": "int",
+   "desc": "Border width.",
+   "default": "4",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Border width"
+  },
+  "tab_bar_decorate_corner_radius": {
+   "type": "int",
+   "desc": "Corner radius.",
+   "default": "5",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Corner radius"
+  },
+  "tab_bar_decorate_padding_x": {
+   "type": "int",
+   "desc": "Horizontal padding.",
+   "default": "0",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Horizontal padding"
+  },
+  "tab_bar_decorate_padding_y": {
+   "type": "int",
+   "desc": "Vertical padding.",
+   "default": "0",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Vertical padding"
+  },
+  "jump_label_decorate_font_desc": {
+   "type": "font",
+   "desc": "Font set.",
+   "default": "monospace Bold 16",
+   "label": "Font"
+  },
+  "jump_label_decorate_fg_color": {
+   "type": "color",
+   "desc": "Text color.",
+   "default": "0xc4939dff",
+   "label": "Text"
+  },
+  "jump_label_decorate_bg_color": {
+   "type": "color",
+   "desc": "Background color.",
+   "default": "0x323232ff",
+   "label": "Background"
+  },
+  "jump_label_decorate_focus_fg_color": {
+   "type": "color",
+   "desc": "Text color for focus.",
+   "default": "0xeda6b4ff",
+   "label": "Text, focused"
+  },
+  "jump_label_decorate_focus_bg_color": {
+   "type": "color",
+   "desc": "Background color for focus.",
+   "default": "0x4e453cff",
+   "label": "Background, focused"
+  },
+  "jump_label_decorate_border_color": {
+   "type": "color",
+   "desc": "Border color.",
+   "default": "0x8baa9bff",
+   "label": "Border"
+  },
+  "jump_label_decorate_border_width": {
+   "type": "int",
+   "desc": "Border width.",
+   "default": "4",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Border width"
+  },
+  "jump_label_decorate_corner_radius": {
+   "type": "int",
+   "desc": "Corner radius.",
+   "default": "5",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Corner radius"
+  },
+  "jump_label_decorate_padding_x": {
+   "type": "int",
+   "desc": "Horizontal padding.",
+   "default": "10",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Horizontal padding"
+  },
+  "jump_label_decorate_padding_y": {
+   "type": "int",
+   "desc": "Vertical padding.",
+   "default": "10",
+   "min": 0.0,
+   "max": 100.0,
+   "label": "Vertical padding"
+  },
+  "mouse_accel_profile": {
+   "type": "enum",
+   "desc": "How pointer speed reacts to how fast you move.",
+   "default": "2",
+   "choices": [
+    [
+     "0",
+     "None"
+    ],
+    [
+     "1",
+     "Flat"
+    ],
+    [
+     "2",
+     "Adaptive"
+    ]
+   ],
+   "label": "Acceleration"
+  },
+  "mouse_accel_speed": {
+   "type": "float",
+   "desc": "Speed adjustment (-1.0 to 1.0).",
+   "default": "0",
+   "min": -1.0,
+   "max": 1.0,
+   "label": "Speed"
+  },
+  "trackpad_accel_profile": {
+   "type": "enum",
+   "desc": "How pointer speed reacts to how fast you move.",
+   "default": "2",
+   "choices": [
+    [
+     "0",
+     "None"
+    ],
+    [
+     "1",
+     "Flat"
+    ],
+    [
+     "2",
+     "Adaptive"
+    ]
+   ],
+   "label": "Acceleration"
+  },
+  "trackpad_accel_speed": {
+   "type": "float",
+   "desc": "Speed adjustment (-1.0 to 1.0).",
+   "default": "0",
+   "min": -1.0,
+   "max": 1.0,
+   "label": "Speed"
+  },
+  "mouse_left_handed": {
+   "type": "bool",
+   "desc": "Swap left and right buttons.",
+   "default": "0",
+   "label": "Left-handed"
+  },
+  "mouse_middle_button_emulation": {
+   "type": "bool",
+   "desc": "Emulate middle button.",
+   "default": "0",
+   "label": "Middle click with left + right"
+  },
+  "mouse_scroll_method": {
+   "type": "enum",
+   "desc": "How the device scrolls.",
+   "default": "1",
+   "choices": [
+    [
+     "0",
+     "Off"
+    ],
+    [
+     "1",
+     "Two fingers"
+    ],
+    [
+     "2",
+     "Edge"
+    ],
+    [
+     "4",
+     "Button"
+    ]
+   ],
+   "label": "Scroll method"
+  },
+  "mouse_scroll_button": {
+   "type": "enum",
+   "desc": "Held for the \"button\" scroll method.",
+   "default": "274",
+   "choices": [
+    [
+     "272",
+     "Left"
+    ],
+    [
+     "273",
+     "Right"
+    ],
+    [
+     "274",
+     "Middle"
+    ],
+    [
+     "275",
+     "Side"
+    ],
+    [
+     "276",
+     "Extra"
+    ],
+    [
+     "277",
+     "Forward"
+    ],
+    [
+     "278",
+     "Back"
+    ],
+    [
+     "279",
+     "Task"
+    ]
+   ],
+   "label": "Scroll button"
+  },
+  "mouse_click_method": {
+   "type": "enum",
+   "desc": "How the device detects clicks.",
+   "default": "1",
+   "choices": [
+    [
+     "0",
+     "Default"
+    ],
+    [
+     "1",
+     "Button areas"
+    ],
+    [
+     "2",
+     "Number of fingers"
+    ]
+   ],
+   "label": "Click method"
+  },
+  "mouse_send_events_mode": {
+   "type": "enum",
+   "desc": "When the mouse is active.",
+   "default": "0",
+   "confirm": true,
+   "choices": [
+    [
+     "0",
+     "Always"
+    ],
+    [
+     "1",
+     "Never"
+    ],
+    [
+     "2",
+     "Without an external mouse"
+    ]
+   ],
+   "label": "Enabled"
+  },
+  "trackpad_left_handed": {
+   "type": "bool",
+   "desc": "Swap left/right buttons.",
+   "default": "0",
+   "label": "Left-handed"
+  },
+  "trackpad_middle_button_emulation": {
+   "type": "bool",
+   "desc": "Emulate middle button.",
+   "default": "0",
+   "label": "Middle click with left + right"
+  },
+  "trackpad_disable_while_typing": {
+   "type": "bool",
+   "desc": "Disable trackpad while typing.",
+   "default": "1",
+   "label": "Off while typing"
+  },
+  "trackpad_scroll_method": {
+   "type": "enum",
+   "desc": "How the trackpad scrolls.",
+   "default": "1",
+   "choices": [
+    [
+     "0",
+     "Off"
+    ],
+    [
+     "1",
+     "Two fingers"
+    ],
+    [
+     "2",
+     "Edge"
+    ],
+    [
+     "4",
+     "Button"
+    ]
+   ],
+   "label": "Scroll method"
+  },
+  "trackpad_scroll_button": {
+   "type": "enum",
+   "desc": "Held for the \"button\" scroll method.",
+   "default": "274",
+   "choices": [
+    [
+     "272",
+     "Left"
+    ],
+    [
+     "273",
+     "Right"
+    ],
+    [
+     "274",
+     "Middle"
+    ],
+    [
+     "275",
+     "Side"
+    ],
+    [
+     "276",
+     "Extra"
+    ],
+    [
+     "277",
+     "Forward"
+    ],
+    [
+     "278",
+     "Back"
+    ],
+    [
+     "279",
+     "Task"
+    ]
+   ],
+   "label": "Scroll button"
+  },
+  "trackpad_click_method": {
+   "type": "enum",
+   "desc": "How the trackpad detects clicks.",
+   "default": "1",
+   "choices": [
+    [
+     "0",
+     "Default"
+    ],
+    [
+     "1",
+     "Button areas"
+    ],
+    [
+     "2",
+     "Number of fingers"
+    ]
+   ],
+   "label": "Click method"
+  },
+  "trackpad_send_events_mode": {
+   "type": "enum",
+   "desc": "When the trackpad is active.",
+   "default": "0",
+   "confirm": true,
+   "choices": [
+    [
+     "0",
+     "Always"
+    ],
+    [
+     "1",
+     "Never"
+    ],
+    [
+     "2",
+     "Without an external mouse"
+    ]
+   ],
+   "label": "Enabled"
+  },
+  "send_events_mode": {
+   "type": "enum",
+   "desc": "When these devices are active.",
+   "default": "0",
+   "choices": [
+    [
+     "0",
+     "Always"
+    ],
+    [
+     "1",
+     "Never"
+    ],
+    [
+     "2",
+     "Without an external mouse"
+    ]
+   ],
+   "label": "Touch and tablet devices"
+  },
+  "button_map": {
+   "type": "enum",
+   "desc": "Which buttons they press.",
+   "default": "0",
+   "choices": [
+    [
+     "0",
+     "Right, middle"
+    ],
+    [
+     "1",
+     "Middle, right"
+    ]
+   ],
+   "label": "Two- and three-finger tap"
+  },
+  "axis_scroll_factor": {
+   "type": "float",
+   "desc": "Scroll factor for axis scroll speed (0.1–10.0).",
+   "default": "1",
+   "min": 0.1,
+   "max": 10.0,
+   "label": "Scroll speed"
+  },
+  "trackpad_scroll_factor": {
+   "type": "float",
+   "desc": "Scroll factor for trackpad scroll speed (0.1–10.0).",
+   "default": "1",
+   "min": 0.1,
+   "max": 10.0,
+   "label": "Scroll speed"
+  },
+  "gap_inner_horizontal": {
+   "type": "int",
+   "desc": "Horizontal inner gap (between windows).",
+   "default": "5",
+   "min": 0,
+   "max": 200,
+   "label": "Between windows, horizontal"
+  },
+  "gap_inner_vertical": {
+   "type": "int",
+   "desc": "Vertical gap between windows.",
+   "default": "5",
+   "min": 0,
+   "max": 200,
+   "label": "Between windows, vertical"
+  },
+  "gap_outer_horizontal": {
+   "type": "int",
+   "desc": "Horizontal outer gap (between windows and screen edges).",
+   "default": "10",
+   "min": 0,
+   "max": 200,
+   "label": "At screen edges, horizontal"
+  },
+  "gap_outer_vertical": {
+   "type": "int",
+   "desc": "Vertical gap between windows and screen edges.",
+   "default": "10",
+   "min": 0,
+   "max": 200,
+   "label": "At screen edges, vertical"
+  },
+  "scratchpad_width_ratio": {
+   "type": "float",
+   "desc": "Share of the screen width.",
+   "default": "0.8",
+   "min": 0.2,
+   "max": 1,
+   "label": "Width"
+  },
+  "scratchpad_height_ratio": {
+   "type": "float",
+   "desc": "Share of the screen height.",
+   "default": "0.9",
+   "min": 0.2,
+   "max": 1,
+   "label": "Height"
+  },
+  "special_dim": {
+   "type": "float",
+   "desc": "How much everything behind it is darkened.",
+   "default": "0.5",
+   "min": 0,
+   "max": 0.9,
+   "label": "Dim the background"
+  },
+  "special_gap_inner_horizontal": {
+   "type": "int",
+   "desc": "Gap between windows.",
+   "default": "10",
+   "min": 0,
+   "max": 200,
+   "label": "Between windows, horizontal"
+  },
+  "special_gap_inner_vertical": {
+   "type": "int",
+   "desc": "Gap between windows.",
+   "default": "10",
+   "min": 0,
+   "max": 200,
+   "label": "Between windows, vertical"
+  },
+  "special_gap_outer_horizontal": {
+   "type": "int",
+   "desc": "Gap to the screen edges.",
+   "default": "20",
+   "min": 0,
+   "max": 200,
+   "label": "At screen edges, horizontal"
+  },
+  "special_gap_outer_vertical": {
+   "type": "int",
+   "desc": "Gap to the screen edges.",
+   "default": "20",
+   "min": 0,
+   "max": 200,
+   "label": "At screen edges, vertical"
+  },
+  "border_px": {
+   "type": "int",
+   "desc": "Border width in pixels.",
+   "default": "4",
+   "min": 0,
+   "max": 50,
+   "label": "Border width"
+  },
+  "group_bar_height": {
+   "type": "int",
+   "desc": "Group bar height.",
+   "default": "33",
+   "min": 0,
+   "max": 100,
+   "label": "Height"
+  },
+  "tab_bar_height": {
+   "type": "int",
+   "desc": "Height of the auto tab bar.",
+   "default": "33",
+   "min": 0,
+   "max": 100,
+   "label": "Height"
+  },
+  "title_message_bar_height": {
+   "type": "int",
+   "desc": "0 hides it.",
+   "default": "52",
+   "min": 0,
+   "max": 100,
+   "label": "Height"
+  },
+  "title_message_bar_gap": {
+   "type": "int",
+   "desc": "Gap between the window and its title bar.",
+   "default": "20",
+   "min": 0.0,
+   "max": 500.0,
+   "label": "Distance to the window"
+  },
+  "always_show_group_bar": {
+   "type": "bool",
+   "desc": "Show the group bar on every window.",
+   "default": "0",
+   "label": "Show on every window"
+  },
+  "group_bar_close_button_enable": {
+   "type": "bool",
+   "desc": "Show the close button. Independent of always_show_group_bar.",
+   "default": "0",
+   "label": "Close button"
+  },
+  "group_bar_button_size": {
+   "type": "int",
+   "desc": "Close button size in px.",
+   "default": "16",
+   "min": 4.0,
+   "max": 64.0,
+   "label": "Close button size"
+  },
+  "group_bar_button_margin": {
+   "type": "int",
+   "desc": "Close button inset from the right edge in px.",
+   "default": "4",
+   "min": 0.0,
+   "max": 50.0,
+   "label": "Close button margin"
+  },
+  "group_bar_button_color": {
+   "type": "color",
+   "desc": "Close button colour.",
+   "default": "0xad401fff",
+   "label": "Close button color"
+  },
+  "root_color": {
+   "type": "color",
+   "desc": "Shown where there is no wallpaper.",
+   "default": "0x323232ff",
+   "label": "Background"
+  },
+  "shadows_color": {
+   "type": "color",
+   "desc": "Color of the shadow.",
+   "default": "0x000000ff",
+   "label": "Color"
+  },
+  "dim_enable": {
+   "type": "bool",
+   "desc": "Enable the dim overlay on windows.",
+   "default": "0",
+   "confirm": true,
+   "label": "Dim windows"
+  },
+  "dim_focused_color": {
+   "type": "color",
+   "desc": "Dim color of the focused window.",
+   "default": "0x00000000",
+   "confirm": true,
+   "label": "Dim color, focused window"
+  },
+  "dim_unfocused_color": {
+   "type": "color",
+   "desc": "Dim color of the unfocused windows.",
+   "default": "0x00000055",
+   "confirm": true,
+   "label": "Dim color, other windows"
+  },
+  "border_color": {
+   "type": "color",
+   "desc": "Border of inactive windows.",
+   "default": "0x444444ff",
+   "label": "Other windows"
+  },
+  "drop_color": {
+   "type": "color",
+   "desc": "Marks where a dragged window will land.",
+   "default": "0x8fba7c55",
+   "label": "Drop target"
+  },
+  "split_color": {
+   "type": "color",
+   "desc": "Marks the split side in the manual dwindle layout.",
+   "default": "0xeb441eff",
+   "label": "Split direction"
+  },
+  "focus_color": {
+   "type": "color",
+   "desc": "Border of the active window.",
+   "default": "0xc66b25ff",
+   "label": "Focused window"
+  },
+  "maximized_screen_color": {
+   "type": "color",
+   "desc": "Border of a maximized window.",
+   "default": "0x89aa61ff",
+   "label": "Maximized window"
+  },
+  "urgent_color": {
+   "type": "color",
+   "desc": "Border of a window that asks for attention.",
+   "default": "0xad401fff",
+   "label": "Urgent window"
+  },
+  "scratchpad_color": {
+   "type": "color",
+   "desc": "Border of a scratchpad window.",
+   "default": "0x516c93ff",
+   "label": "Scratchpad window"
+  },
+  "global_color": {
+   "type": "color",
+   "desc": "Border of a window that is pinned to all tags.",
+   "default": "0xb153a7ff",
+   "label": "Global window"
+  },
+  "overlay_color": {
+   "type": "color",
+   "desc": "Border of a window that is kept on top.",
+   "default": "0x14a57cff",
+   "label": "Overlay window"
+  }
+ },
+ "layouts": [
+  "tile",
+  "scroller",
+  "grid",
+  "monocle",
+  "deck",
+  "center_tile",
+  "right_tile",
+  "vertical_scroller",
+  "vertical_tile",
+  "vertical_grid",
+  "vertical_deck",
+  "dwindle",
+  "fair",
+  "vertical_fair"
+ ],
+ "actions": {
+  "killclient": {
+   "params": "Force",
+   "desc": "Close the focused window. If force is specified, sends SIGKILL."
+  },
+  "smartkillclient": {
+   "params": "",
+   "desc": "Remove the focused window from the current tag(s) if it is on multiple tags; otherwise close it."
+  },
+  "togglefloating": {
+   "params": "",
+   "desc": "Toggle floating state."
+  },
+  "toggle_all_floating": {
+   "params": "",
+   "desc": "Toggle all visible clients floating state."
+  },
+  "togglefullscreen": {
+   "params": "",
+   "desc": "Toggle fullscreen."
+  },
+  "togglefakefullscreen": {
+   "params": "",
+   "desc": "Toggle \"fake\" fullscreen (remains constrained)."
+  },
+  "togglemaximizescreen": {
+   "params": "",
+   "desc": "Maximize window (keep decoration/bar)."
+  },
+  "toggleglobal": {
+   "params": "",
+   "desc": "Pin window to all tags."
+  },
+  "toggle_render_border": {
+   "params": "",
+   "desc": "Toggle border rendering."
+  },
+  "centerwin": {
+   "params": "",
+   "desc": "Center the floating window."
+  },
+  "minimized": {
+   "params": "",
+   "desc": "Minimize window to scratchpad."
+  },
+  "restore_minimized": {
+   "params": "",
+   "desc": "Restore minimized window to the currently focused tag."
+  },
+  "toggle_scratchpad": {
+   "params": "",
+   "desc": "Toggle scratchpad."
+  },
+  "toggle_named_scratchpad": {
+   "params": "App_id,title,cmd",
+   "desc": "Toggle named scratchpad. Launches app if not running, otherwise shows/hides it."
+  },
+  "toggle_special_tag": {
+   "params": "",
+   "desc": "Toggle special workspace overlay (tiling scratchpad)."
+  },
+  "tag_special_tag": {
+   "params": "",
+   "desc": "Move focused window to/from the special workspace overlay."
+  },
+  "tag_special_silent": {
+   "params": "",
+   "desc": "Silently move focused window to/from the special workspace overlay."
+  },
+  "focusid": {
+   "params": "",
+   "desc": "Focus window (can target any window via IPC: mmsg dispatch focusid client,<id>)"
+  },
+  "focusdir": {
+   "params": "Left/right/up/down",
+   "desc": "Focus window in direction. In the monocle layout with tabs enabled, left/right cycle the tab chain when focus_cross_monitor is disabled; otherwise they cycle the focus stack."
+  },
+  "focus_window_or_workspace": {
+   "params": "Left/right/up/down",
+   "desc": "Focus window in direction; otherwise jump to the nearest adjacent tag that has clients, falling back to the next/previous tag if none."
+  },
+  "focusstack": {
+   "params": "Next/prev",
+   "desc": "Cycle focus within the stack."
+  },
+  "overcircle": {
+   "params": "Next/prev/current_next/current_prev",
+   "desc": "Open overview when closed; while it is open, cycle focus to the next/previous window on the current monitor. current_next/current_prev only show the current tagset's windows in the overview instead of all tags."
+  },
+  "focuslast": {
+   "params": "",
+   "desc": "Focus the previously active window."
+  },
+  "switcher": {
+   "params": "Next/prev, all_tag_next/all_tag_prev, all_next/all_prev",
+   "desc": "Open or cycle the thumbnail switcher. next/prev list the current tag's windows, all_tag_next/all_tag_prev list all tags on the current monitor, all_next/all_prev list all monitors and tags. Releasing any modifier key selects."
+  },
+  "exchange_client": {
+   "params": "Left/right/up/down",
+   "desc": "Swap the focused window with its neighbor in direction. Both windows change place, and with exchange_cross_monitor enabled they also swap monitors."
+  },
+  "exchange_stack_client": {
+   "params": "Next/prev",
+   "desc": "Exchange window position in stack."
+  },
+  "move_client": {
+   "params": "Left/right/up/down",
+   "desc": "Move the focused window one step in direction. On the same monitor dwindle re-inserts it next to the neighbor keeping the row/column it came from, every other layout swaps it with the neighbor like exchange_client. When the neighbor lies on another monitor the window moves onto that monitor and is inserted in front of or behind the neighbor on the side it comes from; without a neighbor in that direction it moves onto the monitor lying there. Crossing monitors needs exchange_cross_monitor."
+  },
+  "zoom": {
+   "params": "",
+   "desc": "Swap focused window with Master."
+  },
+  "groupjoin": {
+   "params": "Left/right/up/down",
+   "desc": "Join group by direction."
+  },
+  "groupfocus": {
+   "params": "Prev/next",
+   "desc": "Focus group member by direction."
+  },
+  "groupleave": {
+   "params": "",
+   "desc": "Leave group."
+  },
+  "view": {
+   "params": "Mask[,synctag]",
+   "desc": "View tag(s). Accepts a tag mask. Additionally, 00 shows all tags, -1 shows the previous tagset. Optional synctag (0/1) syncs the action to all monitors."
+  },
+  "viewtoleft": {
+   "params": "[synctag]",
+   "desc": "View previous tag. Optional synctag (0/1) syncs to all monitors."
+  },
+  "viewtoright": {
+   "params": "[synctag]",
+   "desc": "View next tag. Optional synctag (0/1) syncs to all monitors."
+  },
+  "view_insert": {
+   "params": "Prev/next",
+   "desc": "View the adjacent tag if it is empty; otherwise insert an empty tag before/after the current one and switch to it."
+  },
+  "viewtoleft_have_client": {
+   "params": "[synctag]",
+   "desc": "View left tag and focus client if present. Optional synctag (0/1)."
+  },
+  "viewtoright_have_client": {
+   "params": "[synctag]",
+   "desc": "View right tag and focus client if present. Optional synctag (0/1)."
+  },
+  "viewcrossmon": {
+   "params": "Mask,monitor_spec",
+   "desc": "View specified tag(s) on specified monitor. Accepts a tag mask and a monitor spec."
+  },
+  "tag": {
+   "params": "Mask[,synctag]",
+   "desc": "Move window to tag(s). Accepts a tag mask. Optional synctag (0/1) syncs to all monitors."
+  },
+  "tagsilent": {
+   "params": "Mask",
+   "desc": "Move window to tag(s) without focusing it. Accepts a tag mask."
+  },
+  "tagtoleft": {
+   "params": "[synctag]",
+   "desc": "Move window to left tag. Optional synctag (0/1)."
+  },
+  "tagtoright": {
+   "params": "[synctag]",
+   "desc": "Move window to right tag. Optional synctag (0/1)."
+  },
+  "tagcrossmon": {
+   "params": "Mask,monitor_spec",
+   "desc": "Move window to tag(s) on specified monitor. Accepts a tag mask and a monitor spec."
+  },
+  "toggletag": {
+   "params": "Mask",
+   "desc": "Toggle tag(s) on window. Accepts a tag mask. 00 toggles all tags."
+  },
+  "toggleview": {
+   "params": "Mask",
+   "desc": "Toggle view of tag(s). Accepts a tag mask."
+  },
+  "comboview": {
+   "params": "Mask",
+   "desc": "3)."
+  },
+  "focusmon": {
+   "params": "Left/right/up/down/next/prev/monitor_spec",
+   "desc": "Focus monitor by direction, by cycling to the next or previous monitor (next/prev), or by monitor spec."
+  },
+  "tagmon": {
+   "params": "Left/right/up/down/next/prev/monitor_spec,[keeptag]",
+   "desc": "Move window to monitor by direction, by cycling to the next or previous monitor (next/prev), or by monitor spec. keeptag is 0 or 1."
+  },
+  "setlayout": {
+   "params": "Name",
+   "desc": "Switch to layout (e.g., scroller, tile)."
+  },
+  "switch_layout": {
+   "params": "",
+   "desc": "Cycle through available layouts."
+  },
+  "incnmaster": {
+   "params": "+1/-1",
+   "desc": "Increase/Decrease number of master windows."
+  },
+  "setmfact": {
+   "params": "+0.05",
+   "desc": "Increase/Decrease master area size."
+  },
+  "set_proportion": {
+   "params": "Float",
+   "desc": "Set scroller window proportion (0.0–1.0)."
+  },
+  "switch_proportion_preset": {
+   "params": "",
+   "desc": "Cycle proportion presets of scroller window."
+  },
+  "scroller_stack": {
+   "params": "Left/right/up/down",
+   "desc": "Move window inside/outside scroller stack by direction."
+  },
+  "incgaps": {
+   "params": "+/-value",
+   "desc": "Adjust gap size."
+  },
+  "togglegaps": {
+   "params": "",
+   "desc": "Toggle gaps."
+  },
+  "togglegroupbar": {
+   "params": "",
+   "desc": "Toggle the group bar on every tiled window."
+  },
+  "dwindle_toggle_split_direction": {
+   "params": "",
+   "desc": "Toggle split direction in dwindle layout."
+  },
+  "dwindle_split_horizontal": {
+   "params": "",
+   "desc": "Set split window direction to horizontal in dwindle layout."
+  },
+  "dwindle_split_vertical": {
+   "params": "",
+   "desc": "Set split window direction to vertical in dwindle layout."
+  },
+  "dwindle_toggle_current_split": {
+   "params": "",
+   "desc": "Toggle split direction of current window in dwindle layout."
+  },
+  "spawn": {
+   "params": "Cmd",
+   "desc": "Execute a command."
+  },
+  "spawn_shell": {
+   "params": "Cmd",
+   "desc": "Execute shell command (supports pipes |)."
+  },
+  "spawn_on_empty": {
+   "params": "Cmd, tagmask",
+   "desc": "Open command on empty tag.Accepts a cmd string and tagmask"
+  },
+  "reload_config": {
+   "params": "",
+   "desc": "Hot-reload configuration. Does not support keybind conflict (c flag)."
+  },
+  "load_config_file": {
+   "params": "File path",
+   "desc": "Load configuration from the specified file. Empty path resets to default config location. Does not support keybind conflict (c flag)."
+  },
+  "quit": {
+   "params": "",
+   "desc": "Exit mangowm."
+  },
+  "toggleoverview": {
+   "params": "[1]",
+   "desc": "Toggle overview mode. Passing 1 only shows the current tagset's windows in the overview instead of all tags."
+  },
+  "enteroverview": {
+   "params": "",
+   "desc": "Enter overview mode."
+  },
+  "leaveoverview": {
+   "params": "",
+   "desc": "Leave overview mode."
+  },
+  "toggleworkspaceoverview": {
+   "params": "[all|occupied|scroll_all|scroll_occupied]",
+   "desc": "Toggle the draggable workspace overview. all includes empty tags, occupied shows only occupied tags, and the scroll_ variants use the scrolling layout."
+  },
+  "enterworkspaceoverview": {
+   "params": "[all|occupied|scroll_all|scroll_occupied]",
+   "desc": "Enter the draggable workspace overview with the selected scope and layout."
+  },
+  "leaveworkspaceoverview": {
+   "params": "",
+   "desc": "Leave the draggable workspace overview."
+  },
+  "togglejump": {
+   "params": "",
+   "desc": "Toggle overview with jump mode."
+  },
+  "create_virtual_output": {
+   "params": "",
+   "desc": "Create a headless monitor (for VNC/Sunshine)."
+  },
+  "destroy_all_virtual_output": {
+   "params": "",
+   "desc": "Destroy all virtual monitors."
+  },
+  "toggleoverlay": {
+   "params": "",
+   "desc": "Toggle overlay state for the focused window."
+  },
+  "toggle_trackpad_enable": {
+   "params": "",
+   "desc": "Toggle trackpad enable."
+  },
+  "setkeymode": {
+   "params": "Mode",
+   "desc": "Set key_mode."
+  },
+  "switch_keyboard_layout": {
+   "params": "[index]",
+   "desc": "Switch keyboard layout. Optional index (0, 1, 2...) to switch to specific layout."
+  },
+  "setoption": {
+   "params": "Key,value",
+   "desc": "Set config option temporarily."
+  },
+  "sleep_monitor": {
+   "params": "Monitor_spec",
+   "desc": "Shutdown monitor power but not remove. Accepts a monitor spec."
+  },
+  "wakeup_monitor": {
+   "params": "Monitor_spec",
+   "desc": "Turn on monitor power. Accepts a monitor spec."
+  },
+  "disable_monitor": {
+   "params": "Monitor_spec",
+   "desc": "Remove monitor. Accepts a monitor spec."
+  },
+  "enable_monitor": {
+   "params": "Monitor_spec",
+   "desc": "Add monitor. Accepts a monitor spec."
+  },
+  "toggle_monitor": {
+   "params": "Monitor_spec",
+   "desc": "Toggle monitor add/remove. Accepts a monitor spec."
+  },
+  "smartmovewin": {
+   "params": "Left/right/up/down",
+   "desc": "Move floating window by snap distance."
+  },
+  "smartresizewin": {
+   "params": "Left/right/up/down",
+   "desc": "Resize floating window by snap distance."
+  },
+  "movewin": {
+   "params": "(x,y)",
+   "desc": "Move floating window."
+  },
+  "resizewin": {
+   "params": "(width,height)",
+   "desc": "Resize window."
+  },
+  "chvt": {
+   "params": "number",
+   "desc": "Switch to another virtual terminal."
+  },
+  "moveresize": {
+   "params": "curmove/curresize",
+   "desc": "Move or resize the window with the mouse. For mouse binds."
+  },
+  "sleep_toggle_monitor": {
+   "params": "",
+   "desc": "Not described in Mango's docs yet."
+  },
+  "togglehdr": {
+   "params": "[on/off/toggle],[monitor/all]",
+   "desc": "Toggle HDR on a monitor."
+  },
+  "viewnext_have_client": {
+   "params": "[synctag]",
+   "desc": "View the next tag that has windows."
+  },
+  "viewprev_have_client": {
+   "params": "[synctag]",
+   "desc": "View the previous tag that has windows."
+  }
+ },
+ "rules": {
+  "window_rule": {
+   "is_floating": {
+    "type": "int",
+    "label": "is_floating",
+    "desc": "Force floating state",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "stay_focused": {
+    "type": "int",
+    "label": "stay_focused",
+    "desc": "Prevent new windows and XDG/XWayland activation requests from stealing focus while this window remains visible",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "title": {
+    "type": "text",
+    "label": "title",
+    "desc": "Match by window title, supports regex"
+   },
+   "app_id": {
+    "type": "text",
+    "label": "app_id",
+    "desc": "Match by application ID, supports regex"
+   },
+   "animation_type_open": {
+    "type": "enum",
+    "label": "animation_type_open",
+    "desc": "Set open animation",
+    "choices": [
+     [
+      "slide",
+      "Slide"
+     ],
+     [
+      "zoom",
+      "Zoom"
+     ],
+     [
+      "fade",
+      "Fade"
+     ],
+     [
+      "none",
+      "None"
+     ]
+    ]
+   },
+   "animation_type_close": {
+    "type": "enum",
+    "label": "animation_type_close",
+    "desc": "Set close animation",
+    "choices": [
+     [
+      "slide",
+      "Slide"
+     ],
+     [
+      "zoom",
+      "Zoom"
+     ],
+     [
+      "fade",
+      "Fade"
+     ],
+     [
+      "none",
+      "None"
+     ]
+    ]
+   },
+   "tags": {
+    "type": "text",
+    "label": "tags",
+    "desc": "Assign to specific one tag (use 0 for special workspace overlay) or multiple tags (use | to split multiple tags)"
+   },
+   "monitor": {
+    "type": "text",
+    "label": "monitor",
+    "desc": "Assign to monitor by monitor spec (name, make, model, or serial)"
+   },
+   "offset_x": {
+    "type": "int",
+    "label": "offset_x",
+    "desc": "X offset from center (%), 100 is the edge of screen with outer gap",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "offset_y": {
+    "type": "int",
+    "label": "offset_y",
+    "desc": "Y offset from center (%), 100 is the edge of screen with outer gap",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_focus": {
+    "type": "int",
+    "label": "no_focus",
+    "desc": "No focus",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_fade_in": {
+    "type": "int",
+    "label": "no_fade_in",
+    "desc": "Window ignores fade-in animation",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_fade_out": {
+    "type": "int",
+    "label": "no_fade_out",
+    "desc": "Window ignores fade-out animation",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_force_center": {
+    "type": "int",
+    "label": "no_force_center",
+    "desc": "Window does not force center",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "width": {
+    "type": "float",
+    "label": "width",
+    "desc": "Window width when it becomes a floating window,if the value below 1, it will be the percentage of the screen width,otherwise it will be the pixel value",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "height": {
+    "type": "float",
+    "label": "height",
+    "desc": "Window height when it becomes a floating window,if the value below 1, it will be the percentage of the screen height,otherwise it will be the pixel value",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_border": {
+    "type": "int",
+    "label": "no_border",
+    "desc": "Remove window border",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_shadow": {
+    "type": "int",
+    "label": "no_shadow",
+    "desc": "Not apply shadow",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_radius": {
+    "type": "int",
+    "label": "no_radius",
+    "desc": "Not apply corner radius",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_animation": {
+    "type": "int",
+    "label": "no_animation",
+    "desc": "Not apply animation",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_open_silent": {
+    "type": "int",
+    "label": "is_open_silent",
+    "desc": "Open without focus",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_tag_silent": {
+    "type": "int",
+    "label": "is_tag_silent",
+    "desc": "Don't focus if client is not in current view tag",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_named_scratchpad": {
+    "type": "int",
+    "label": "is_named_scratchpad",
+    "desc": "0: disable, 1: named scratchpad",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_unmanaged_global": {
+    "type": "int",
+    "label": "is_unmanaged_global",
+    "desc": "Open as unmanaged global window (for desktop pets or camera windows)",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_global": {
+    "type": "int",
+    "label": "is_global",
+    "desc": "Open as global window (sticky across tags)",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "scroller_proportion_single": {
+    "type": "float",
+    "label": "scroller_proportion_single",
+    "desc": "Set scroller auto adjust proportion when it is single window",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "unfocused_opacity": {
+    "type": "float",
+    "label": "unfocused_opacity",
+    "desc": "Window unfocused opacity",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "focused_opacity": {
+    "type": "float",
+    "label": "focused_opacity",
+    "desc": "Window focused opacity",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_overlay": {
+    "type": "int",
+    "label": "is_overlay",
+    "desc": "Make it always in top layer",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "shield_when_capture": {
+    "type": "int",
+    "label": "shield_when_capture",
+    "desc": "Shield window when captured",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "allow_shortcuts_inhibit": {
+    "type": "int",
+    "label": "allow_shortcuts_inhibit",
+    "desc": "Allow shortcuts to be inhibited by clients",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "ignore_maximize": {
+    "type": "int",
+    "label": "ignore_maximize",
+    "desc": "Don't handle maximize request from client",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "ignore_minimize": {
+    "type": "int",
+    "label": "ignore_minimize",
+    "desc": "Don't handle minimize request from client",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_size_hint": {
+    "type": "int",
+    "label": "no_size_hint",
+    "desc": "Don't use min size and max size for size hints",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "idle_inhibit_when_focus": {
+    "type": "int",
+    "label": "idle_inhibit_when_focus",
+    "desc": "Automatically keep idle inhibit active when this window is focused",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "vrr_only_fullscreen": {
+    "type": "int",
+    "label": "vrr_only_fullscreen",
+    "desc": "VRR only fullscreen,you need to turn vrr to 0 in monitor rule first",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "force_render": {
+    "type": "int",
+    "label": "force_render",
+    "desc": "Force render frame even if the window is not visible",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "activation_bypass": {
+    "type": "int",
+    "label": "activation_bypass",
+    "desc": "Bypass xdg-activation authentication: activation requests for this window are treated as authenticated, so the normal activation behavior applies regardless of token validity",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_term": {
+    "type": "int",
+    "label": "is_term",
+    "desc": "A new GUI window will replace the is_term window when it is opened",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "allow_csd": {
+    "type": "int",
+    "label": "allow_csd",
+    "desc": "Allow client side decoration",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "force_fake_maximize": {
+    "type": "int",
+    "label": "force_fake_maximize",
+    "desc": "The state of client set to fake maximized",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "force_tiled_state": {
+    "type": "int",
+    "label": "force_tiled_state",
+    "desc": "Deceive the window into thinking it is tiling, so it better adheres to assigned dimensions",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "force_tearing": {
+    "type": "int",
+    "label": "force_tearing",
+    "desc": "Set window to tearing state, refer to Tearing",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_swallow": {
+    "type": "int",
+    "label": "no_swallow",
+    "desc": "The window will not replace the is_term window",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "confine_pointer": {
+    "type": "int",
+    "label": "confine_pointer",
+    "desc": "While this window is focused and visible, force the cursor to stay inside it (does not require the client to use the pointer constraints protocol)",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_blur": {
+    "type": "int",
+    "label": "no_blur",
+    "desc": "Window does not have blur effect",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "scroller_proportion": {
+    "type": "float",
+    "label": "scroller_proportion",
+    "desc": "Set scroller proportion",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_fullscreen": {
+    "type": "int",
+    "label": "is_fullscreen",
+    "desc": "Force fullscreen state",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_fake_fullscreen": {
+    "type": "int",
+    "label": "is_fake_fullscreen",
+    "desc": "Force fake-fullscreen state (window stays constrained)",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "global_key_binding": {
+    "type": "text",
+    "label": "global_key_binding",
+    "desc": "Global keybinding (only works for Wayland apps)"
+   }
+  },
+  "window_rule_once": {
+   "is_floating": {
+    "type": "int",
+    "label": "is_floating",
+    "desc": "Force floating state",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "stay_focused": {
+    "type": "int",
+    "label": "stay_focused",
+    "desc": "Prevent new windows and XDG/XWayland activation requests from stealing focus while this window remains visible",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "title": {
+    "type": "text",
+    "label": "title",
+    "desc": "Match by window title, supports regex"
+   },
+   "app_id": {
+    "type": "text",
+    "label": "app_id",
+    "desc": "Match by application ID, supports regex"
+   },
+   "animation_type_open": {
+    "type": "enum",
+    "label": "animation_type_open",
+    "desc": "Set open animation",
+    "choices": [
+     [
+      "slide",
+      "Slide"
+     ],
+     [
+      "zoom",
+      "Zoom"
+     ],
+     [
+      "fade",
+      "Fade"
+     ],
+     [
+      "none",
+      "None"
+     ]
+    ]
+   },
+   "animation_type_close": {
+    "type": "enum",
+    "label": "animation_type_close",
+    "desc": "Set close animation",
+    "choices": [
+     [
+      "slide",
+      "Slide"
+     ],
+     [
+      "zoom",
+      "Zoom"
+     ],
+     [
+      "fade",
+      "Fade"
+     ],
+     [
+      "none",
+      "None"
+     ]
+    ]
+   },
+   "tags": {
+    "type": "text",
+    "label": "tags",
+    "desc": "Assign to specific one tag (use 0 for special workspace overlay) or multiple tags (use | to split multiple tags)"
+   },
+   "monitor": {
+    "type": "text",
+    "label": "monitor",
+    "desc": "Assign to monitor by monitor spec (name, make, model, or serial)"
+   },
+   "offset_x": {
+    "type": "int",
+    "label": "offset_x",
+    "desc": "X offset from center (%), 100 is the edge of screen with outer gap",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "offset_y": {
+    "type": "int",
+    "label": "offset_y",
+    "desc": "Y offset from center (%), 100 is the edge of screen with outer gap",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_focus": {
+    "type": "int",
+    "label": "no_focus",
+    "desc": "No focus",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_fade_in": {
+    "type": "int",
+    "label": "no_fade_in",
+    "desc": "Window ignores fade-in animation",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_fade_out": {
+    "type": "int",
+    "label": "no_fade_out",
+    "desc": "Window ignores fade-out animation",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_force_center": {
+    "type": "int",
+    "label": "no_force_center",
+    "desc": "Window does not force center",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "width": {
+    "type": "float",
+    "label": "width",
+    "desc": "Window width when it becomes a floating window,if the value below 1, it will be the percentage of the screen width,otherwise it will be the pixel value",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "height": {
+    "type": "float",
+    "label": "height",
+    "desc": "Window height when it becomes a floating window,if the value below 1, it will be the percentage of the screen height,otherwise it will be the pixel value",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_border": {
+    "type": "int",
+    "label": "no_border",
+    "desc": "Remove window border",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_shadow": {
+    "type": "int",
+    "label": "no_shadow",
+    "desc": "Not apply shadow",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_radius": {
+    "type": "int",
+    "label": "no_radius",
+    "desc": "Not apply corner radius",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_animation": {
+    "type": "int",
+    "label": "no_animation",
+    "desc": "Not apply animation",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_open_silent": {
+    "type": "int",
+    "label": "is_open_silent",
+    "desc": "Open without focus",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_tag_silent": {
+    "type": "int",
+    "label": "is_tag_silent",
+    "desc": "Don't focus if client is not in current view tag",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_named_scratchpad": {
+    "type": "int",
+    "label": "is_named_scratchpad",
+    "desc": "0: disable, 1: named scratchpad",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_unmanaged_global": {
+    "type": "int",
+    "label": "is_unmanaged_global",
+    "desc": "Open as unmanaged global window (for desktop pets or camera windows)",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_global": {
+    "type": "int",
+    "label": "is_global",
+    "desc": "Open as global window (sticky across tags)",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "scroller_proportion_single": {
+    "type": "float",
+    "label": "scroller_proportion_single",
+    "desc": "Set scroller auto adjust proportion when it is single window",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "unfocused_opacity": {
+    "type": "float",
+    "label": "unfocused_opacity",
+    "desc": "Window unfocused opacity",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "focused_opacity": {
+    "type": "float",
+    "label": "focused_opacity",
+    "desc": "Window focused opacity",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_overlay": {
+    "type": "int",
+    "label": "is_overlay",
+    "desc": "Make it always in top layer",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "shield_when_capture": {
+    "type": "int",
+    "label": "shield_when_capture",
+    "desc": "Shield window when captured",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "allow_shortcuts_inhibit": {
+    "type": "int",
+    "label": "allow_shortcuts_inhibit",
+    "desc": "Allow shortcuts to be inhibited by clients",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "ignore_maximize": {
+    "type": "int",
+    "label": "ignore_maximize",
+    "desc": "Don't handle maximize request from client",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "ignore_minimize": {
+    "type": "int",
+    "label": "ignore_minimize",
+    "desc": "Don't handle minimize request from client",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_size_hint": {
+    "type": "int",
+    "label": "no_size_hint",
+    "desc": "Don't use min size and max size for size hints",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "idle_inhibit_when_focus": {
+    "type": "int",
+    "label": "idle_inhibit_when_focus",
+    "desc": "Automatically keep idle inhibit active when this window is focused",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "vrr_only_fullscreen": {
+    "type": "int",
+    "label": "vrr_only_fullscreen",
+    "desc": "VRR only fullscreen,you need to turn vrr to 0 in monitor rule first",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "force_render": {
+    "type": "int",
+    "label": "force_render",
+    "desc": "Force render frame even if the window is not visible",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "activation_bypass": {
+    "type": "int",
+    "label": "activation_bypass",
+    "desc": "Bypass xdg-activation authentication: activation requests for this window are treated as authenticated, so the normal activation behavior applies regardless of token validity",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_term": {
+    "type": "int",
+    "label": "is_term",
+    "desc": "A new GUI window will replace the is_term window when it is opened",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "allow_csd": {
+    "type": "int",
+    "label": "allow_csd",
+    "desc": "Allow client side decoration",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "force_fake_maximize": {
+    "type": "int",
+    "label": "force_fake_maximize",
+    "desc": "The state of client set to fake maximized",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "force_tiled_state": {
+    "type": "int",
+    "label": "force_tiled_state",
+    "desc": "Deceive the window into thinking it is tiling, so it better adheres to assigned dimensions",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "force_tearing": {
+    "type": "int",
+    "label": "force_tearing",
+    "desc": "Set window to tearing state, refer to Tearing",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_swallow": {
+    "type": "int",
+    "label": "no_swallow",
+    "desc": "The window will not replace the is_term window",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "confine_pointer": {
+    "type": "int",
+    "label": "confine_pointer",
+    "desc": "While this window is focused and visible, force the cursor to stay inside it (does not require the client to use the pointer constraints protocol)",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "no_blur": {
+    "type": "int",
+    "label": "no_blur",
+    "desc": "Window does not have blur effect",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "scroller_proportion": {
+    "type": "float",
+    "label": "scroller_proportion",
+    "desc": "Set scroller proportion",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_fullscreen": {
+    "type": "int",
+    "label": "is_fullscreen",
+    "desc": "Force fullscreen state",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_fake_fullscreen": {
+    "type": "int",
+    "label": "is_fake_fullscreen",
+    "desc": "Force fake-fullscreen state (window stays constrained)",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "global_key_binding": {
+    "type": "text",
+    "label": "global_key_binding",
+    "desc": "Global keybinding (only works for Wayland apps)"
+   }
+  },
+  "layer_rule": {
+   "layer_name": {
+    "type": "text",
+    "label": "layer_name",
+    "desc": "Match name of layer, supports regex"
+   },
+   "animation_type_open": {
+    "type": "enum",
+    "label": "animation_type_open",
+    "desc": "Set open animation",
+    "choices": [
+     [
+      "slide",
+      "Slide"
+     ],
+     [
+      "zoom",
+      "Zoom"
+     ],
+     [
+      "fade",
+      "Fade"
+     ],
+     [
+      "none",
+      "None"
+     ]
+    ]
+   },
+   "animation_type_close": {
+    "type": "enum",
+    "label": "animation_type_close",
+    "desc": "Set close animation",
+    "choices": [
+     [
+      "slide",
+      "Slide"
+     ],
+     [
+      "zoom",
+      "Zoom"
+     ],
+     [
+      "fade",
+      "Fade"
+     ],
+     [
+      "none",
+      "None"
+     ]
+    ]
+   },
+   "shield_when_capture": {
+    "type": "bool",
+    "label": "shield_when_capture",
+    "desc": "Shield layer when captured.(it is better to combination with no_animation:1)"
+   },
+   "no_blur": {
+    "type": "bool",
+    "label": "no_blur",
+    "desc": "Disable blur"
+   },
+   "no_animation": {
+    "type": "bool",
+    "label": "no_animation",
+    "desc": "Disable layer animation"
+   },
+   "no_shadow": {
+    "type": "bool",
+    "label": "no_shadow",
+    "desc": "Disable layer shadow"
+   }
+  },
+  "tag_rule": {
+   "id": {
+    "type": "text",
+    "label": "id",
+    "desc": "Match by tag id, 0 means the ~0 tag. Use to match all tags at once"
+   },
+   "layout_name": {
+    "type": "text",
+    "label": "layout_name",
+    "desc": "Layout name to set"
+   },
+   "monitor_name": {
+    "type": "text",
+    "label": "monitor_name",
+    "desc": "Match by monitor name"
+   },
+   "monitor_make": {
+    "type": "text",
+    "label": "monitor_make",
+    "desc": "Match by monitor manufacturer"
+   },
+   "monitor_model": {
+    "type": "text",
+    "label": "monitor_model",
+    "desc": "Match by monitor model"
+   },
+   "monitor_serial": {
+    "type": "text",
+    "label": "monitor_serial",
+    "desc": "Match by monitor serial number"
+   },
+   "no_render_border": {
+    "type": "bool",
+    "label": "no_render_border",
+    "desc": "Disable render border"
+   },
+   "open_as_floating": {
+    "type": "bool",
+    "label": "open_as_floating",
+    "desc": "New open window will be floating"
+   },
+   "no_hide": {
+    "type": "bool",
+    "label": "no_hide",
+    "desc": "Not hide even if the tag is empty"
+   },
+   "master_count": {
+    "type": "int",
+    "label": "master_count",
+    "desc": "Number of master windows",
+    "min": 1.0,
+    "max": 99.0
+   },
+   "master_factor": {
+    "type": "float",
+    "label": "master_factor",
+    "desc": "Master area factor",
+    "min": 0.1,
+    "max": 0.9
+   },
+   "scroller_default_proportion": {
+    "type": "float",
+    "label": "scroller_default_proportion",
+    "desc": "Set scroller default proportion.",
+    "min": 0.0,
+    "max": 1.0
+   }
+  },
+  "monitor_rule": {
+   "name": {
+    "type": "text",
+    "label": "name",
+    "desc": "Match by monitor name (supports regex)"
+   },
+   "make": {
+    "type": "text",
+    "label": "make",
+    "desc": "Match by monitor manufacturer"
+   },
+   "model": {
+    "type": "text",
+    "label": "model",
+    "desc": "Match by monitor model"
+   },
+   "serial": {
+    "type": "text",
+    "label": "serial",
+    "desc": "Match by monitor serial number"
+   },
+   "rr": {
+    "type": "enum",
+    "label": "rr",
+    "desc": "Monitor transform",
+    "choices": [
+     [
+      "0",
+      "None"
+     ],
+     [
+      "1",
+      "90°"
+     ],
+     [
+      "2",
+      "180°"
+     ],
+     [
+      "3",
+      "270°"
+     ],
+     [
+      "4",
+      "Flipped"
+     ],
+     [
+      "5",
+      "Flipped 90°"
+     ],
+     [
+      "6",
+      "Flipped 180°"
+     ],
+     [
+      "7",
+      "Flipped 270°"
+     ]
+    ]
+   },
+   "scale": {
+    "type": "float",
+    "label": "scale",
+    "desc": "Monitor scale",
+    "min": 0.001,
+    "max": 1000.0
+   },
+   "x": {
+    "type": "int",
+    "label": "x",
+    "desc": "X position",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "y": {
+    "type": "int",
+    "label": "y",
+    "desc": "Y position",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "width": {
+    "type": "int",
+    "label": "width",
+    "desc": "Monitor width",
+    "min": 1.0,
+    "max": 99999.0
+   },
+   "height": {
+    "type": "int",
+    "label": "height",
+    "desc": "Monitor height",
+    "min": 1.0,
+    "max": 99999.0
+   },
+   "refresh": {
+    "type": "float",
+    "label": "refresh",
+    "desc": "Monitor refresh rate",
+    "min": 0.001,
+    "max": 1000.0
+   },
+   "vrr": {
+    "type": "bool",
+    "label": "vrr",
+    "desc": "Enable variable refresh rate"
+   },
+   "hdr": {
+    "type": "bool",
+    "label": "hdr",
+    "desc": "Enable hdr support"
+   },
+   "hdr_min_lum": {
+    "type": "float",
+    "label": "hdr_min_lum",
+    "desc": "Mastering display minimum luminance, cd/m² (0 = unset)",
+    "min": 0.0,
+    "max": 10000.0
+   },
+   "hdr_max_lum": {
+    "type": "float",
+    "label": "hdr_max_lum",
+    "desc": "Mastering display peak luminance, also sent as max_cll, cd/m² (0 = unset)",
+    "min": 0.0,
+    "max": 10000.0
+   },
+   "hdr_max_avg_lum": {
+    "type": "float",
+    "label": "hdr_max_avg_lum",
+    "desc": "Max frame-average light level (max_fall), cd/m² (0 = unset)",
+    "min": 0.0,
+    "max": 10000.0
+   },
+   "hdr_force": {
+    "type": "bool",
+    "label": "hdr_force",
+    "desc": "Enable HDR even when the EDID does not advertise BT.2020/PQ"
+   },
+   "icc": {
+    "type": "text",
+    "label": "icc",
+    "desc": "Path to an ICC profile applied as the output color transform (e.g. /usr/share/color/icc/MyDisplay.icc). Mutually exclusive with hdr: when both are set, HDR takes precedence and the ICC profile is ignored. Set hdr:0 to use the ICC profile"
+   },
+   "disable": {
+    "type": "bool",
+    "label": "disable",
+    "desc": "Disable the monitor"
+   },
+   "primary": {
+    "type": "bool",
+    "label": "primary",
+    "desc": "Make this monitor the X11 (RandR) primary output for XWayland"
+   },
+   "custom": {
+    "type": "bool",
+    "label": "custom",
+    "desc": "Enable custom mode (not supported on all displays — may cause black screen)"
+   }
+  },
+  "device_rule": {
+   "name": {
+    "type": "text",
+    "label": "name",
+    "desc": "Match by device name, as shown by mmsg get all-devices"
+   },
+   "type": {
+    "type": "enum",
+    "label": "type",
+    "desc": "Match all devices of a type",
+    "choices": [
+     [
+      "keyboard",
+      "Keyboard"
+     ],
+     [
+      "pointer",
+      "Pointer"
+     ],
+     [
+      "trackpad",
+      "Trackpad"
+     ],
+     [
+      "touch",
+      "Touch"
+     ],
+     [
+      "switch",
+      "Switch"
+     ],
+     [
+      "tablet",
+      "Tablet"
+     ],
+     [
+      "pad",
+      "Pad"
+     ]
+    ]
+   },
+   "repeat_rate": {
+    "type": "int",
+    "label": "repeat_rate",
+    "desc": "Key repeats per second",
+    "min": 0.0,
+    "max": 1000.0
+   },
+   "repeat_delay": {
+    "type": "int",
+    "label": "repeat_delay",
+    "desc": "Delay before a held key repeats, in ms",
+    "min": 0.0,
+    "max": 10000.0
+   },
+   "kb_rules": {
+    "type": "text",
+    "label": "kb_rules",
+    "desc": "XKB rules file"
+   },
+   "kb_model": {
+    "type": "text",
+    "label": "kb_model",
+    "desc": "XKB model"
+   },
+   "kb_layout": {
+    "type": "text",
+    "label": "kb_layout",
+    "desc": "Layout code, e.g. us, ru, de"
+   },
+   "kb_variant": {
+    "type": "text",
+    "label": "kb_variant",
+    "desc": "Layout variant, e.g. dvorak, colemak"
+   },
+   "kb_options": {
+    "type": "text",
+    "label": "kb_options",
+    "desc": "XKB options, e.g. caps:escape"
+   },
+   "natural_scrolling": {
+    "type": "bool",
+    "label": "natural_scrolling",
+    "desc": "1 inverts scroll direction"
+   },
+   "accel_profile": {
+    "type": "enum",
+    "label": "accel_profile",
+    "desc": "0 none, 1 flat, 2 adaptive",
+    "choices": [
+     [
+      "0",
+      "None"
+     ],
+     [
+      "1",
+      "Flat"
+     ],
+     [
+      "2",
+      "Adaptive"
+     ]
+    ]
+   },
+   "accel_speed": {
+    "type": "float",
+    "label": "accel_speed",
+    "desc": "Pointer speed, -1.0 to 1.0",
+    "min": -1.0,
+    "max": 1.0
+   },
+   "left_handed": {
+    "type": "bool",
+    "label": "left_handed",
+    "desc": "1 swaps left/right buttons"
+   },
+   "middle_button_emulation": {
+    "type": "bool",
+    "label": "middle_button_emulation",
+    "desc": "1 emulates the middle button"
+   },
+   "scroll_method": {
+    "type": "enum",
+    "label": "scroll_method",
+    "desc": "1 two-finger, 2 edge, 4 button",
+    "choices": [
+     [
+      "0",
+      "Off"
+     ],
+     [
+      "1",
+      "Two fingers"
+     ],
+     [
+      "2",
+      "Edge"
+     ],
+     [
+      "4",
+      "Button"
+     ]
+    ]
+   },
+   "scroll_button": {
+    "type": "enum",
+    "label": "scroll_button",
+    "desc": "Button held for button scrolling",
+    "choices": [
+     [
+      "272",
+      "Left"
+     ],
+     [
+      "273",
+      "Right"
+     ],
+     [
+      "274",
+      "Middle"
+     ],
+     [
+      "275",
+      "Side"
+     ],
+     [
+      "276",
+      "Extra"
+     ],
+     [
+      "277",
+      "Forward"
+     ],
+     [
+      "278",
+      "Back"
+     ],
+     [
+      "279",
+      "Task"
+     ]
+    ]
+   },
+   "click_method": {
+    "type": "enum",
+    "label": "click_method",
+    "desc": "How clicks are detected",
+    "choices": [
+     [
+      "0",
+      "Default"
+     ],
+     [
+      "1",
+      "Button areas"
+     ],
+     [
+      "2",
+      "Number of fingers"
+     ]
+    ]
+   },
+   "send_events_mode": {
+    "type": "enum",
+    "label": "send_events_mode",
+    "desc": "0 enabled, 1 disabled, 2 disabled with external mouse",
+    "choices": [
+     [
+      "0",
+      "Always"
+     ],
+     [
+      "1",
+      "Never"
+     ],
+     [
+      "2",
+      "Without an external mouse"
+     ]
+    ]
+   },
+   "tap_to_click": {
+    "type": "bool",
+    "label": "tap_to_click",
+    "desc": "1 enables tap-to-click"
+   },
+   "tap_and_drag": {
+    "type": "bool",
+    "label": "tap_and_drag",
+    "desc": "1 enables tap-and-drag"
+   },
+   "drag_lock": {
+    "type": "bool",
+    "label": "drag_lock",
+    "desc": "Keep dragging when the finger is lifted briefly"
+   },
+   "button_map": {
+    "type": "enum",
+    "label": "button_map",
+    "desc": "Buttons for two- and three-finger tap",
+    "choices": [
+     [
+      "0",
+      "Right, middle"
+     ],
+     [
+      "1",
+      "Middle, right"
+     ]
+    ]
+   },
+   "disable_while_typing": {
+    "type": "bool",
+    "label": "disable_while_typing",
+    "desc": "1 disables the trackpad while typing"
+   },
+   "monitor": {
+    "type": "text",
+    "label": "monitor",
+    "desc": "Pin the touch or tablet device to one output. Accepts a monitor spec; unset follows the current screen"
+   },
+   "map_focus_monitor": {
+    "type": "bool",
+    "label": "map_focus_monitor",
+    "desc": "1 makes the tablet follow the currently focused monitor. Off by default, so a tablet stays unmapped unless monitor is also set"
+   }
+  }
+ }
+}

@@ -1,0 +1,444 @@
+#!/usr/bin/env python3
+"""Mango settings: every option, grouped and searchable, saved into your own config files.
+
+Usage: mango-settings [path/to/config.conf]
+"""
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.dont_write_bytecode = True  # leave no __pycache__ in the source tree
+from mango_conf import Config, ConfigError  # noqa: E402
+
+CATALOG = json.loads((HERE / "catalog.json").read_text())
+SHOW = ("All", "Changed", "Not set")
+KEEP_SECONDS = 15
+BACKUPS = Path(GLib.get_user_state_dir(), "mango-settings")
+
+
+def owner(file):
+    """Who writes a generated file."""
+    path = str(file).lower()
+    return "DMS" if "/dms/" in path else "Noctalia" if "noctalia" in path else file.name
+
+
+def as_text(spec, value):
+    """A config value the way the row shows it."""
+    if value is None:
+        return "unset"
+    if spec["type"] == "bool":
+        return "off" if value == "0" else "on"
+    return dict(spec.get("choices", ())).get(value, value)
+
+
+def same(spec, a, b):
+    """Whether two config values mean the same (1.0 = 1, 0xFF = 0xff)."""
+    try:
+        if spec["type"] == "color":
+            return int(a, 16) == int(b, 16)
+        return [float(x) for x in a.split(",")] == [float(x) for x in b.split(",")]
+    except (AttributeError, ValueError):
+        return a == b
+
+
+# Editors: each builds the row for one type and returns (row, show). show(value)
+# displays a config value; the row calls save(value) when the user changes it.
+# An empty value removes the option from the config.
+
+def edit_bool(spec, save):
+    row = Adw.SwitchRow()
+    row.connect("notify::active", lambda *_: save("1" if row.get_active() else "0"))
+    return row, lambda v: row.set_active(v not in (None, "0"))
+
+
+def edit_number(spec, save):
+    whole = spec["type"] == "int"
+    step = 1 if whole else 0.05 if spec["max"] - spec["min"] <= 2 else 0.1
+    row = Adw.SpinRow.new_with_range(spec["min"], spec["max"], step)
+    pending = 0
+
+    def changed(*_):
+        nonlocal pending
+        if pending:
+            GLib.source_remove(pending)
+        value = row.get_value()
+        text = str(round(value)) if whole else f"{value:.{row.get_digits()}f}"
+        pending = GLib.timeout_add(400, send, text) if save(None) else 0
+
+    def send(text):
+        nonlocal pending
+        pending = 0
+        save(text)
+
+    def show(value):
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            return
+        # A value from the file may lie outside the safe range: show it, don't clamp it
+        row.get_adjustment().set_lower(min(spec["min"], number))
+        row.get_adjustment().set_upper(max(spec["max"], number))
+        row.set_digits(0 if whole else max(2, len(value.partition(".")[2])))
+        row.set_value(number)
+
+    row.connect("notify::value", changed)
+    return row, show
+
+
+def edit_enum(spec, save):
+    choices = spec["choices"] if spec["default"] else [["", "Not set"], *spec["choices"]]
+    values = [v for v, _ in choices]
+    row = Adw.ComboRow(model=Gtk.StringList.new([label for _, label in choices]), use_markup=True)
+
+    row.connect("notify::selected", lambda *_: save(values[row.get_selected()]))
+    return row, lambda v: row.set_selected(values.index(v) if v in values else 0)
+
+
+def with_suffix(widget):
+    row = Adw.ActionRow()
+    widget.set_valign(Gtk.Align.CENTER)
+    row.add_suffix(widget)
+    return row
+
+
+def edit_color(spec, save):
+    button = Gtk.ColorDialogButton(dialog=Gtk.ColorDialog(with_alpha=True))
+
+    def changed(*_):
+        c = button.get_rgba()
+        save("0x" + "".join(f"{round(x * 255):02x}" for x in (c.red, c.green, c.blue, c.alpha)))
+
+    def show(value):
+        try:
+            number = int(value, 16)
+        except (TypeError, ValueError):
+            return
+        c = Gdk.RGBA()
+        c.red, c.green, c.blue, c.alpha = (((number >> s) & 255) / 255 for s in (24, 16, 8, 0))
+        button.set_rgba(c)
+
+    button.connect("notify::rgba", changed)
+    return with_suffix(button), show
+
+
+def edit_font(spec, save):
+    button = Gtk.FontDialogButton(dialog=Gtk.FontDialog())
+    button.connect("notify::font-desc", lambda *_: save(button.get_font_desc().to_string()))
+    return with_suffix(button), lambda v: button.set_font_desc(Pango.FontDescription.from_string(v or ""))
+
+
+def edit_text(spec, save):
+    entry = Gtk.Entry(width_chars=22)
+    shown = ""
+
+    def done(*_):
+        if entry.get_text().strip() != shown:
+            save(entry.get_text().strip())
+
+    def show(value):
+        nonlocal shown
+        shown = value or ""
+        entry.set_text(shown)
+
+    focus = Gtk.EventControllerFocus()
+    focus.connect("leave", done)
+    entry.add_controller(focus)
+    entry.connect("activate", done)
+    return with_suffix(entry), show
+
+
+def edit_layouts(spec, save):
+    box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    button = Gtk.MenuButton(popover=Gtk.Popover(child=box))
+    checks, order = {}, []
+
+    def toggled(check, name):
+        if save(None):
+            order.append(name) if check.get_active() else order.remove(name)
+            save(",".join(order))
+
+    def show(value):
+        order[:] = [x.strip() for x in (value or "").split(",") if x.strip()]
+        for name, check in checks.items():
+            check.set_active(name in order)
+        button.set_label(f"{len(order)} selected" if order else "All layouts")
+
+    for name in CATALOG["layouts"]:
+        checks[name] = Gtk.CheckButton(label=name)
+        checks[name].connect("toggled", toggled, name)
+        box.append(checks[name])
+    return with_suffix(button), show
+
+
+EDITORS = {"bool": edit_bool, "int": edit_number, "float": edit_number, "enum": edit_enum,
+           "color": edit_color, "font": edit_font, "text": edit_text, "curve": edit_text,
+           "layouts": edit_layouts}
+
+
+class Option:
+    """One setting: its row, its state in the config, and saving it."""
+
+    def __init__(self, window, key, siblings):
+        self.window, self.key, self.siblings = window, key, siblings
+        self.spec = CATALOG["options"][key]
+        self.loading = True
+        self.changed = self.is_set = False
+        self.row, self.show_value = EDITORS[self.spec["type"]](self.spec, self.save)
+        self.row.set_title(GLib.markup_escape_text(self.spec["label"]))
+        self.row.set_subtitle_lines(0)
+        self.reset = Gtk.Button(icon_name="edit-undo-symbolic", valign=Gtk.Align.CENTER,
+                                tooltip_text="Remove from your config")
+        self.reset.add_css_class("flat")
+        self.reset.connect("clicked", lambda *_: window.change(lambda cfg: cfg.unset(key)))
+        self.row.add_suffix(self.reset)
+        self.words = " ".join((key, key.replace("_", " "), self.spec["label"], self.spec["desc"])).lower()
+
+    def save(self, value):
+        """Called by the editor. With None: whether the user, not show(), changed the row."""
+        if value is not None and not self.loading:
+            self.window.change(lambda cfg: cfg.set(self.key, value, self.siblings) if value
+                               else cfg.unset(self.key), confirm=self.spec.get("confirm"))
+        return not self.loading
+
+    def show(self, cfg):
+        entry = cfg.effective(self.key)
+        default = self.spec["default"]
+        value = entry.value if entry else default
+        self.is_set = entry is not None
+        self.changed = self.is_set and not same(self.spec, value, default)
+        lock = cfg.locked_by(self.key, self.siblings)
+        where = ("not set" if not entry else f"set by {owner(lock)}, change it there" if lock
+                 else f"set by {owner(entry.file)}" if cfg.generated(entry.file) else entry.file.name)
+        self.loading = True
+        self.show_value(value)
+        self.loading = False
+        limits = f"  ·  {self.spec['min']:g} to {self.spec['max']:g}" if "min" in self.spec else ""
+        state = f"{self.key}  ·  default {as_text(self.spec, default)}{limits}  ·  {where}"
+        self.row.set_subtitle(f"{GLib.markup_escape_text(self.spec['desc'])}\n"
+                              f"<small>{GLib.markup_escape_text(state)}</small>")
+        self.row.set_sensitive(lock is None)
+        self.reset.set_visible(any(e.key == self.key and not cfg.generated(e.file) for e in cfg.entries))
+
+
+class Window(Adw.ApplicationWindow):
+    def __init__(self, app, main):
+        super().__init__(application=app, title="Mango Settings", default_width=980, default_height=720)
+        self.main = main
+        self.groups = []  # (page title, section title, group widget, options)
+
+        content = Adw.PreferencesPage()
+        self.sidebar = Gtk.ListBox(css_classes=["navigation-sidebar"])
+        for page in CATALOG["pages"]:
+            siblings = [k for s in page["sections"] for k in s["options"]]
+            for section in page["sections"]:
+                group = Adw.PreferencesGroup(description=section["note"])
+                near = section["options"] if len(section["options"]) > 1 else siblings
+                options = [Option(self, key, near) for key in section["options"]]
+                for option in options:
+                    group.add(option.row)
+                content.add(group)
+                self.groups.append((page["title"], section["title"], group, options))
+            line = Gtk.Box(spacing=12)
+            line.append(Gtk.Image(icon_name=page["icon"]))
+            line.append(Gtk.Label(label=page["title"]))
+            self.sidebar.append(line)
+        self.empty = Adw.StatusPage(title="Nothing found", icon_name="system-search-symbolic")
+        self.stack = Gtk.Stack()
+        self.stack.add_child(content)
+        self.stack.add_child(self.empty)
+        self.content = content
+
+        self.search = Gtk.SearchEntry(placeholder_text="Search all settings", hexpand=True)
+        self.search.set_key_capture_widget(self)
+        self.search.connect("search-changed", lambda *_: self.filter())
+        self.filter_by = Gtk.DropDown.new_from_strings(SHOW)
+        self.filter_by.set_tooltip_text("Changed: differs from Mango's default. Not set: in no config file.")
+        self.filter_by.connect("notify::selected", lambda *_: self.filter())
+
+        side = Adw.ToolbarView(content=Gtk.ScrolledWindow(child=self.sidebar))
+        side.add_top_bar(Adw.HeaderBar())
+        side.add_bottom_bar(Gtk.Label(label=f"Options of Mango {CATALOG['mango']}", margin_bottom=8,
+                                      css_classes=["dim-label", "caption"]))
+        reset = Gio.SimpleAction(name="reset-all")
+        reset.connect("activate", lambda *_: self.reset_all())
+        self.add_action(reset)
+        menu = Gio.Menu()
+        menu.append("Reset all settings…", "win.reset-all")
+        header = Adw.HeaderBar(title_widget=self.search)
+        header.pack_end(Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu, tooltip_text="Menu"))
+        header.pack_end(self.filter_by)
+        self.toasts = Adw.ToastOverlay(child=self.stack)
+        body = Adw.ToolbarView(content=self.toasts)
+        body.add_top_bar(header)
+        self.set_content(Adw.NavigationSplitView(
+            sidebar=Adw.NavigationPage(title="Mango Settings", child=side),
+            content=Adw.NavigationPage(title="Settings", child=body), max_sidebar_width=230))
+
+        self.sidebar.connect("row-selected", self.page_selected)
+        self.connect("notify::is-active", lambda *_: self.is_active() and self.refresh())
+        self.refresh()
+        self.sidebar.select_row(self.sidebar.get_row_at_index(0))
+
+    def page_selected(self, _, row):
+        if row:
+            self.search.set_text("")
+            self.filter()
+            self.content.scroll_to_top()
+
+    def refresh(self):
+        try:
+            cfg = Config.load(self.main)
+        except (ConfigError, OSError, UnicodeDecodeError) as e:
+            self.problem("Can't read the Mango config", e)
+            return
+        for *_, options in self.groups:
+            for option in options:
+                option.show(cfg)
+        self.filter()
+
+    def filter(self):
+        words = self.search.get_text().lower().split()
+        selected = self.sidebar.get_selected_row()
+        page = CATALOG["pages"][selected.get_index()]["title"] if selected else None
+        show = SHOW[self.filter_by.get_selected()]
+        found = False
+        for title, section, group, options in self.groups:
+            visible = False
+            for o in options:
+                match = (all(w in o.words for w in words) if words else title == page) and (
+                    show == "All" or (show == "Changed" and o.changed) or (show == "Not set" and not o.is_set))
+                o.row.set_visible(match)
+                visible |= match
+            group.set_visible(visible)
+            group.set_title(GLib.markup_escape_text(f"{title} › {section}" if words else section))
+            found |= visible
+        self.stack.set_visible_child(self.content if found else self.empty)
+
+    def change(self, edit, confirm=False):
+        """Apply an edit (Config -> changed files) to the config as it is on disk now.
+
+        With confirm, the edit is undone unless the user agrees to keep it.
+        """
+        try:
+            cfg = Config.load(self.main)
+            changes = edit(cfg)
+            undo = cfg.apply(changes)
+        except (ConfigError, OSError, subprocess.SubprocessError) as e:
+            self.refresh()
+            self.problem("Not saved", e)
+            return
+        self.refresh()
+        if confirm:
+            self.ask_to_keep(undo)
+            return
+        self.offer_undo(f"Saved in {', '.join(f.name for f in changes)}", undo)
+
+    def offer_undo(self, title, undo, timeout=5):
+        toast = Adw.Toast(title=title, button_label="Undo", timeout=timeout)
+        toast.connect("button-clicked", lambda *_: self.undo(undo))
+        self.toasts.dismiss_all()
+        self.toasts.add_toast(toast)
+
+    def reset_all(self):
+        """Remove every setting from the user's own files, after asking."""
+        try:
+            cfg = Config.load(self.main)
+        except (ConfigError, OSError) as e:
+            self.problem("Can't read the Mango config", e)
+            return
+        changes = cfg.unset(*CATALOG["options"])
+        if not changes:
+            self.toasts.add_toast(Adw.Toast(title="Nothing to reset"))
+            return
+        count = len({e.key for e in cfg.entries if e.key in CATALOG["options"] and e.file in changes})
+        backup = BACKUPS / time.strftime("backup-%Y-%m-%d-%H%M%S")
+
+        def answered(_, response):
+            if response != "reset":
+                return
+            try:
+                cfg.backup(changes, backup)
+                undo = cfg.apply(changes)
+            except (ConfigError, OSError, subprocess.SubprocessError) as e:
+                self.problem("Not reset", e)
+            else:
+                self.offer_undo(f"Reset {count} settings", undo, timeout=0)
+            self.refresh()
+
+        dialog = Adw.AlertDialog(
+            heading=f"Reset {count} settings to Mango's defaults?", default_response="cancel",
+            close_response="cancel",
+            body=f"This removes them from {', '.join(sorted(f.name for f in changes))}.\n\nKeybinds, rules, autostart, "
+                 "environment variables and everything set by DMS or Noctalia stay.\n\n"
+                 f"A copy of the files is saved in {backup}")
+        dialog.add_response("cancel", "Cancel")
+        dialog.add_response("reset", "Reset")
+        dialog.set_response_appearance("reset", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.connect("response", answered)
+        dialog.present(self)
+
+    def ask_to_keep(self, undo):
+        """Undo after a countdown, so a change that hides the picture or stops input heals itself."""
+        left = KEEP_SECONDS
+        dialog = Adw.AlertDialog(heading="Keep this change?", default_response="revert",
+                                 close_response="revert")
+        dialog.add_response("revert", "Revert")
+        dialog.add_response("keep", "Keep")
+
+        def count():
+            dialog.set_body(f"It is reverted in {left} seconds, in case you can't see or click anything.")
+
+        def tick():
+            nonlocal left
+            left -= 1
+            count()
+            if left <= 0:
+                dialog.force_close()
+            return GLib.SOURCE_CONTINUE
+
+        def answered(_, response):
+            GLib.source_remove(timer)
+            self.disconnect(closing)
+            if response != "keep":
+                self.undo(undo)
+
+        count()
+        timer = GLib.timeout_add_seconds(1, tick)
+        closing = self.connect("close-request", lambda *_: dialog.force_close())
+        dialog.connect("response", answered)
+        dialog.present(self)
+
+    def undo(self, undo):
+        try:
+            undo()
+        except (ConfigError, OSError) as e:
+            self.problem("Can't undo", e)
+        self.refresh()
+
+    def problem(self, title, error):
+        dialog = Adw.AlertDialog(heading=title, body=str(error))
+        dialog.add_response("ok", "OK")
+        dialog.present(self)
+
+
+def main():
+    args = sys.argv[1:]
+    config = Path(args[0]).absolute() if args else Path.home() / ".config/mango/config.conf"
+    flags = Gio.ApplicationFlags.NON_UNIQUE if args else Gio.ApplicationFlags.DEFAULT_FLAGS
+    app = Adw.Application(application_id="io.github.seratg.MangoSettings", flags=flags)
+    app.connect("activate", lambda a: (a.get_active_window() or Window(a, config)).present())
+    return app.run([])
+
+
+if __name__ == "__main__":
+    sys.exit(main())

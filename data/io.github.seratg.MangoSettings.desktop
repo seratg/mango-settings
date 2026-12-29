@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Mango Settings
+Comment=Every option of the Mango compositor, grouped and searchable
+Exec=mango-settings
+Icon=io.github.seratg.MangoSettings
+Terminal=false
+StartupNotify=true
+Categories=GTK;Settings;DesktopSettings;
+Keywords=mango;mangowm;mangowc;compositor;window manager;tiling;

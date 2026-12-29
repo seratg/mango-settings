@@ -1,0 +1,6 @@
+__pycache__/
+# makepkg
+/mango-settings/
+/src/
+/pkg/
+*.pkg.tar.*
