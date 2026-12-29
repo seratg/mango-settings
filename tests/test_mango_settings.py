@@ -295,6 +295,10 @@ class Catalog(Files):
         shown = [k for p in self.catalog["pages"] for s in p["sections"] for k in s["options"]]
         self.assertEqual(sorted(shown), sorted(self.options))
 
+    def test_readme_names_the_tested_mango_version(self):
+        readme = (APP.parent / "README.md").read_text()
+        self.assertIn(f"Last tested with Mango {self.catalog['mango']['version']}", readme)
+
     def test_no_option_is_left_unsorted(self):
         self.assertNotIn("New", [p["title"] for p in self.catalog["pages"]])
 

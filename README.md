@@ -3,6 +3,8 @@
 A settings app for the [Mango](https://github.com/mangowm/mango) Wayland compositor.
 It shows every global option with a description, its default and the file that sets it.
 
+**Last tested with Mango 0.19.22** (December 2026, Arch Linux package `mangowm`).
+
 > [!WARNING]
 > **This app is vibe coded:** an AI (Claude) wrote practically all of it, code, tests and docs.
 > It edits your Mango config files. Back them up first and use it at your own risk.
@@ -20,8 +22,8 @@ It shows every global option with a description, its default and the file that s
 - **Reset:** one option, or all of them at once, with a backup in `~/.local/state/mango-settings`.
 - **Works with DankMaterialShell and Noctalia:** their generated files are read, never written.
 
-The option list matches one Mango release, shown at the bottom left (now 0.19.22). With another
-version the app still works; Mango rejects options it doesn't know, and nothing is saved.
+The option list is made for the Mango version above, also shown at the bottom left of the app.
+With another version the app should still work; Mango rejects options it doesn't know, and nothing is saved.
 
 Not covered yet: editing keybinds, rules, autostart and environment variables.
 Only the `.conf` format is supported, not `config.toml`.
