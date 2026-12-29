@@ -36,7 +36,8 @@ cd mango-settings
 makepkg -si
 ```
 
-"Mango Settings" is then in your app launcher. To update, run `git pull && makepkg -si`.
+"Mango Settings" is then in your app launcher. To update, run
+`git checkout PKGBUILD && git pull && makepkg -si` (`makepkg` writes the version into `PKGBUILD`).
 To remove it, run `sudo pacman -R mango-settings-git`.
 
 ### Other distributions
