@@ -3,6 +3,11 @@
 A settings app for the [Mango](https://github.com/mangowm/mango) Wayland compositor.
 It shows every global option with a description, its default and the file that sets it.
 
+> [!WARNING]
+> **This app is vibe coded:** an AI (Claude) wrote practically all of it, code, tests and docs.
+> It edits your Mango config files. Back them up first and use it at your own risk.
+> There is no warranty and no liability for any damage, see [License](#license).
+
 ![Mango Settings](data/screenshot.png)
 
 - **Find options:** search everything, or show only what you changed or never set.
@@ -56,4 +61,12 @@ set at the top of it.
 
 ## License
 
-GPL-3.0-or-later, like Mango, whose documentation the option descriptions are based on.
+Copyright © 2026 seratg
+
+[GPL-3.0-or-later](LICENSE), like Mango, whose documentation the option descriptions are based on.
+You may use, change and share this app under the terms of that license.
+
+The app comes **without any warranty**, and the author is **not liable** for any damage from
+using it, to the extent the law allows. Sections 15 and 16 of the license have the exact terms.
+
+This is an unofficial project, not affiliated with Mango, DankMaterialShell or Noctalia.
