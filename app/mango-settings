@@ -6,6 +6,7 @@ Usage: mango-settings [path/to/config.conf]
 import json
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -19,10 +20,14 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.dont_write_bytecode = True  # leave no __pycache__ in the source tree
 from mango_conf import Config, ConfigError, installed_mango  # noqa: E402
+from mango_source import is_newer, new_options  # noqa: E402
 
 CATALOG = json.loads((HERE / "catalog.json").read_text())
 SHOW = ("All", "Changed", "Not set")
 KEEP_SECONDS = 15
+NEW_NOTE = ("Your Mango is newer than this app's option list. These options were read from Mango's source code. "
+            "Nobody has checked which values are safe, so each change is reverted after "
+            f"{KEEP_SECONDS} seconds unless you keep it.")
 CONTENT_WIDTH = 1000
 CSS = """
 .mango { font-size: 1.12em; }
@@ -30,6 +35,7 @@ CSS = """
 .mango .caption { font-size: 0.85em; }
 """
 BACKUPS = Path(GLib.get_user_state_dir(), "mango-settings")
+CACHE = Path(GLib.get_user_cache_dir(), "mango-settings")
 
 
 def owner(file):
@@ -248,26 +254,14 @@ class Window(Adw.ApplicationWindow):
         self.groups = []  # (page title, section title, group widget, options)
 
         # Adw.PreferencesPage would do, but its width is fixed to 600 px
-        content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=30, margin_top=24,
-                          margin_bottom=24, margin_start=24, margin_end=24)
+        self.page_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=30, margin_top=24,
+                                margin_bottom=24, margin_start=24, margin_end=24)
         self.sidebar = Gtk.ListBox(css_classes=["navigation-sidebar"])
         for page in CATALOG["pages"]:
-            siblings = [k for s in page["sections"] for k in s["options"]]
-            for section in page["sections"]:
-                group = Adw.PreferencesGroup(description=section["note"])
-                near = section["options"] if len(section["options"]) > 1 else siblings
-                options = [Option(self, key, near) for key in section["options"]]
-                for option in options:
-                    group.add(option.row)
-                content.append(group)
-                self.groups.append((page["title"], section["title"], group, options))
-            line = Gtk.Box(spacing=12)
-            line.append(Gtk.Image(icon_name=page["icon"]))
-            line.append(Gtk.Label(label=page["title"]))
-            self.sidebar.append(line)
+            self.add_page(page)
         self.empty = Adw.StatusPage(title="Nothing found", icon_name="system-search-symbolic")
         self.content = Gtk.ScrolledWindow(hscrollbar_policy=Gtk.PolicyType.NEVER, child=Adw.Clamp(
-            maximum_size=CONTENT_WIDTH, tightening_threshold=CONTENT_WIDTH, child=content))
+            maximum_size=CONTENT_WIDTH, tightening_threshold=CONTENT_WIDTH, child=self.page_box))
         self.stack = Gtk.Stack()
         self.stack.add_child(self.content)
         self.stack.add_child(self.empty)
@@ -281,12 +275,13 @@ class Window(Adw.ApplicationWindow):
 
         side = Adw.ToolbarView(content=Gtk.ScrolledWindow(child=self.sidebar))
         side.add_top_bar(Adw.HeaderBar())
-        known, installed = CATALOG["mango"]["version"], installed_mango()
+        known, (installed, rev) = CATALOG["mango"]["version"], installed_mango()
         about = f"Options of Mango {known}"
         if installed not in (None, known):
             about += f"\nInstalled: {installed}"
-        side.add_bottom_bar(Gtk.Label(label=about, margin_bottom=8, justify=Gtk.Justification.CENTER,
-                                      css_classes=["dim-label", "caption"]))
+        self.about = Gtk.Label(label=about, margin_bottom=8, justify=Gtk.Justification.CENTER,
+                               css_classes=["dim-label", "caption"])
+        side.add_bottom_bar(self.about)
         reset = Gio.SimpleAction(name="reset-all")
         reset.connect("activate", lambda *_: self.reset_all())
         self.add_action(reset)
@@ -306,6 +301,43 @@ class Window(Adw.ApplicationWindow):
         self.connect("notify::is-active", lambda *_: self.is_active() and self.refresh())
         self.refresh()
         self.sidebar.select_row(self.sidebar.get_row_at_index(0))
+        if installed and is_newer(installed, rev, known):
+            threading.Thread(target=self.find_new, args=(rev,), daemon=True).start()
+
+    def add_page(self, page):
+        siblings = [k for s in page["sections"] for k in s["options"]]
+        for section in page["sections"]:
+            group = Adw.PreferencesGroup(description=section["note"])
+            near = section["options"] if len(section["options"]) > 1 else siblings
+            options = [Option(self, key, near) for key in section["options"]]
+            for option in options:
+                group.add(option.row)
+            self.page_box.append(group)
+            self.groups.append((page["title"], section["title"], group, options))
+        line = Gtk.Box(spacing=12)
+        line.append(Gtk.Image(icon_name=page["icon"]))
+        line.append(Gtk.Label(label=page["title"]))
+        self.sidebar.append(line)
+
+    def find_new(self, rev):
+        """Look for options the catalog lacks. Runs in a thread, since it may download."""
+        try:
+            new = new_options(rev, CATALOG["options"], CACHE)
+        except Exception as e:  # no network, or source code that the parser doesn't understand
+            print(f"Can't look for new options of Mango {rev}: {e!r}", file=sys.stderr)
+            new = None
+        GLib.idle_add(self.show_new, new)
+
+    def show_new(self, new):
+        found = ("Couldn't look for new options" if new is None else "No new options" if not new
+                 else f"{len(new)} new option{'s' * (len(new) > 1)}")
+        self.about.set_label(f"{self.about.get_label()}\n{found}")
+        if new:
+            CATALOG["options"] |= new
+            CATALOG["pages"].append({"title": "New", "icon": "starred-symbolic", "sections": [
+                {"title": "Not reviewed yet", "note": NEW_NOTE, "options": list(new)}]})
+            self.add_page(CATALOG["pages"][-1])
+            self.refresh()
 
     def page_selected(self, _, row):
         if row:

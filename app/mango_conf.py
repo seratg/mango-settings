@@ -23,15 +23,20 @@ LISTS = (*INPUT_BINDS, *RULES, "env", "exec", "exec_once", "var")
 NOT_SETTINGS = (*LISTS, "source", "source_optional", "key_mode")
 
 
+def read_version(text):
+    """(version, tag or commit) from "mango 0.19.22(release)" or, for git builds, "mango 0.19.1(b2ddb1a5)"."""
+    found = re.search(r"(\d+(?:\.\d+)+)(?:\(([0-9a-f]{7,40})\))?", text)
+    return (found[1], found[2] or found[1]) if found else (None, None)
+
+
 def installed_mango():
-    """Version of the installed Mango such as "0.19.22", or None."""
+    """Version of the installed Mango such as "0.19.22" and its tag or commit, or (None, None)."""
     try:
         out = subprocess.run(["mango", "-v"], text=True, timeout=5,
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT).stdout
     except (OSError, subprocess.SubprocessError):
-        return None
-    found = re.search(r"\d+(\.\d+)+", out)
-    return found and found[0]
+        return None, None
+    return read_version(out)
 
 
 class ConfigError(Exception):

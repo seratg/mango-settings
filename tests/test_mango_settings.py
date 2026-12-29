@@ -4,24 +4,28 @@
 Run: make test
 Works on throwaway copies, never on ~/.config/mango.
 """
+import io
 import json
 import os
 import shutil
 import sys
+import tarfile
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 APP = Path(__file__).resolve().parent.parent / "app"
 sys.path.insert(0, str(APP))
 sys.dont_write_bytecode = True
 
 import mango_conf  # noqa: E402
+import mango_source  # noqa: E402
 from mango_conf import Config, ConfigError, Overridden, Stale  # noqa: E402
 
 CATALOG = json.loads((APP / "catalog.json").read_text())
 # The option list belongs to one Mango version; others may know more or fewer options
-SAME_MANGO = unittest.skipUnless(mango_conf.installed_mango() == CATALOG["mango"]["version"],
+SAME_MANGO = unittest.skipUnless(mango_conf.installed_mango()[0] == CATALOG["mango"]["version"],
                                  f"needs Mango {CATALOG['mango']['version']}")
 
 GAPS = ["gap_inner_horizontal", "gap_inner_vertical", "smart_gaps"]
@@ -386,6 +390,122 @@ class Catalog(Files):
                         self.assertIn(part.split(":")[0], self.catalog["rules"][k])
                 elif k not in mango_conf.NOT_SETTINGS:
                     self.assertIn(k, self.options)
+
+
+OPTION_DEFS = """
+bool parse_option(Config *config, char *key, char *value, int line_number) {
+	if (strcmp(key, "key_mode") == 0) {
+		snprintf(config->keymode, sizeof(config->keymode), "%.27s", value);
+	} else if (strcmp(key, "border_px") == 0) {
+		config->border_px = atoi(value);
+	} else if (strcmp(key, "wobbly_windows") == 0) {
+		config->wobbly_windows = atoi(value);
+	} else if (strcmp(key, "wobble_strength") == 0) {
+		config->wobble_strength = atof(value);
+	} else if (strcmp(key, "wobble_steps") == 0) {
+		config->wobble_steps = atoi(value);
+	} else {
+		return false;
+	}
+}
+bool apply_option_expanded(Config *config, char *key, char *value) {}
+void set_value_default() {
+	config.border_px = 4;
+	config.wobbly_windows = 0;
+	config.wobble_strength = 0.5f;
+	config.wobble_steps = 8;
+}
+void override_config(void) {
+	config.border_px = CLAMP_INT(config.border_px, 0, 200);
+	config.wobbly_windows = CLAMP_INT(config.wobbly_windows, 0, 1);
+	config.wobble_strength = CLAMP_FLOAT(config.wobble_strength, 0.0f, 2.0f);
+}
+"""
+DOCS = """
+| Setting | Default | Description |
+| :--- | :--- | :--- |
+| `wobbly_windows` | `0` | Windows wobble when **moved**. |
+"""
+
+
+class NewOptions(unittest.TestCase):
+    """Options of a newer Mango, read from its source. "GitHub" is a folder here."""
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp(prefix="mango-settings-test-"))
+        self.addCleanup(shutil.rmtree, self.dir)
+        self.cache = self.dir / "cache"
+        github = mock.patch.object(mango_source, "ARCHIVE", f"file://{self.dir}/{{}}.tar.gz")
+        github.start()
+        self.addCleanup(github.stop)
+        self.release("9.0.0")
+
+    def release(self, rev):
+        with tarfile.open(self.dir / f"{rev}.tar.gz", "w:gz") as tar:
+            for name, text in {"src/config/option_defs.c": OPTION_DEFS, "docs/visuals/effects.md": DOCS}.items():
+                info = tarfile.TarInfo(f"mango-{rev}/{name}")
+                info.size = len(text.encode())
+                tar.addfile(info, io.BytesIO(text.encode()))
+
+    def find(self, rev="9.0.0"):
+        return mango_source.new_options(rev, {"border_px"}, self.cache)
+
+    def cached(self):
+        return [f.name for f in self.cache.glob("*")]
+
+    def test_only_options_the_catalog_lacks_are_new(self):
+        self.assertEqual(list(self.find()), ["wobbly_windows", "wobble_strength", "wobble_steps"])
+
+    def test_type_range_default_and_text_come_from_the_source(self):
+        new = self.find()
+        self.assertEqual(new["wobbly_windows"], {
+            "type": "bool", "default": "0", "label": "Wobbly windows",
+            "desc": "Windows wobble when moved.", "confirm": True})
+        self.assertEqual(new["wobble_strength"], {
+            "type": "float", "default": "0.5", "min": 0, "max": 2, "label": "Wobble strength",
+            "desc": "Not described in Mango's docs yet.", "confirm": True})
+
+    def test_every_new_option_must_be_confirmed(self):
+        # Nobody checked which of their values hide windows or stop the input
+        self.assertTrue(all(o["confirm"] for o in self.find().values()))
+
+    def test_number_without_a_range_in_the_source_accepts_any_number(self):
+        # Mango reads "abc" as 0 without an error, so it must not become a text field
+        steps = self.find()["wobble_steps"]
+        self.assertEqual((steps["type"], steps["min"], steps["max"]), ("int", -99999, 99999))
+
+    def test_source_is_downloaded_once(self):
+        first = self.find()
+        (self.dir / "9.0.0.tar.gz").unlink()
+        self.assertEqual(self.find(), first)
+
+    def test_only_the_source_of_the_latest_version_is_kept(self):
+        self.find()
+        self.release("9.0.1")
+        self.find("9.0.1")
+        self.assertEqual(self.cached(), ["mango-9.0.1.tar.gz"])
+
+    def test_source_that_cannot_be_read_is_not_kept(self):
+        (self.dir / "9.0.0.tar.gz").write_bytes(b"not an archive")
+        with self.assertRaises(tarfile.TarError):
+            self.find()
+        self.assertEqual(self.cached(), [])
+
+    def test_only_a_newer_mango_is_searched(self):
+        for version, rev, newer in (("0.19.22", "0.19.22", False), ("0.19.23", "0.19.23", True),
+                                    ("0.20.0", "0.20.0", True), ("0.19.9", "0.19.9", False),
+                                    # git builds carry the last release's number
+                                    ("0.19.22", "b2ddb1a5", True), ("0.19.21", "b2ddb1a5", False)):
+            with self.subTest(version=version, rev=rev):
+                self.assertEqual(mango_source.is_newer(version, rev, "0.19.22"), newer)
+
+    def test_version_and_revision_of_releases_and_git_builds(self):
+        for text, build in {"mango 0.19.22(release)": ("0.19.22", "0.19.22"),
+                            "mango 0.19.1(b2ddb1a5)": ("0.19.1", "b2ddb1a5"),
+                            "mango 0.19.22": ("0.19.22", "0.19.22"),
+                            "command not found": (None, None)}.items():
+            with self.subTest(text):
+                self.assertEqual(mango_conf.read_version(text), build)
 
 
 if __name__ == "__main__":

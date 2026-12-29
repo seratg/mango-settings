@@ -14,9 +14,15 @@ import subprocess
 import sys
 from pathlib import Path
 
+APP = Path(__file__).resolve().parent.parent / "app"
+sys.path.insert(0, str(APP))
+sys.dont_write_bytecode = True
+from mango_conf import installed_mango  # noqa: E402
+from mango_source import Source, clean, describe, number, options, value_type  # noqa: E402
+
 UPSTREAM = "https://github.com/mangowm/mango.git"
 CLONE = Path.home() / ".cache/mango-settings/mango.git"
-CATALOG = Path(__file__).resolve().parent.parent / "app/catalog.json"
+CATALOG = APP / "catalog.json"
 
 # "# page | icon", "## section | note", "option  Label", optionally "-- description"
 # where Mango's docs have none or it is misleading.
@@ -392,13 +398,6 @@ SAFE = {
 CONFIRM = {"disable_trackpad", "mouse_send_events_mode", "trackpad_send_events_mode", "touch_enable",
            "dim_enable", "dim_focused_color", "dim_unfocused_color", "xkb_rules_layout",
            "xkb_rules_variant", "xkb_rules_options", "xkb_rules_model", "xkb_rules_rules"}
-# Constants used as defaults; None means "unset"
-CONSTANTS = {"HORIZONTAL": "1", "BOTTOM_LEFT": "2", "TEARING_DISABLED": "0", "ANIM_TYPE_UNSET": None,
-             "SHORTCUTS_INHIBIT_ENABLE": "1", "MANGO_RENDER_BIT_DEPTH_10": "2",
-             "WORKSPACE_OVERVIEW_SCROLL_VERTICAL": "vertical", "LIBINPUT_CONFIG_ACCEL_PROFILE_ADAPTIVE": "2",
-             "LIBINPUT_CONFIG_SEND_EVENTS_ENABLED": "0", "LIBINPUT_CONFIG_TAP_MAP_LRM": "0",
-             "LIBINPUT_CONFIG_SCROLL_2FG": "1", "LIBINPUT_CONFIG_CLICK_METHOD_BUTTON_AREAS": "1"}
-
 # Rule fields and actions that Mango's docs don't list in a table
 FIELD_DOCS = {
     "device_rule": {
@@ -416,130 +415,6 @@ ACTION_DOCS = {
     "viewnext_have_client": ("[synctag]", "View the next tag that has windows."),
     "viewprev_have_client": ("[synctag]", "View the previous tag that has windows."),
 }
-
-
-def clean(text):
-    """Markdown table cell to one plain sentence."""
-    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text).replace("\\|", "|")
-    text = re.sub(r"[`*]", "", text)
-    text = re.sub(r"\s*(Range: [^.]*\d\.?\d*( ms)?\.?|\((0: disabled, 1: enabled|1 = enable)\)|\(default \d\))", "", text)
-    text = re.sub(r"\s+", " ", text).strip()
-    return text[:1].upper() + text[1:]
-
-
-def number(text):
-    """C float literal or `0xad / 255.0f` to a short decimal string."""
-    top, _, bottom = (part.strip() for part in text.partition("/"))
-    value = int(top, 16) if top.startswith("0x") else float(top.rstrip("f"))
-    value /= float(bottom.rstrip("f")) if bottom else 1
-    return f"{value:.6f}".rstrip("0").rstrip(".") or "0"
-
-
-class Source:
-    def __init__(self, repo, rev):
-        self.git = lambda *a: subprocess.run(["git", "-C", repo, *a], check=True, text=True,
-                                             stdout=subprocess.PIPE).stdout
-        self.rev = self.git("rev-parse", "--short=8", rev).strip()
-        self.tag = self.git("describe", "--tags", "--abbrev=0", rev).strip()
-        self.defs = self.read("src/config/option_defs.c")
-        docs = [f for f in self.git("ls-tree", "-r", "--name-only", rev, "docs").split("\n")
-                if f.endswith(".md") and "nix" not in f and "patches" not in f]
-        self.docs = {f[5:-3]: self.read(f) for f in docs}
-
-    def read(self, path):
-        return self.git("show", f"{self.rev}:{path}")
-
-    def arms(self):
-        """(names, code) for each branch of parse_option's if/else chain."""
-        body = self.defs[self.defs.index("bool parse_option("):self.defs.index("bool apply_option_expanded(")]
-        for arm in re.split(r"\n\t(?:\} else )?if \(", body)[1:]:
-            head, _, code = arm.partition("{")
-            names = re.findall(r'strcmp\(\s*key,\s*"(\w+)"\)', head)
-            names += [f"title_message_bar_decorate_{n}" for n in
-                      re.findall(r'is_title_message_bar_decorate_key\(\s*key,\s*"(\w+)"\)', head)]
-            yield names, code
-
-    def tables(self, *pages):
-        """Rows of the docs' tables: {name in the first column: other cells}."""
-        rows = {}
-        for page in pages or self.docs:
-            for line in self.docs[page].split("\n"):
-                if m := re.match(r"\|\s*`(\w+)`\s*\|(.*)\|\s*$", line):
-                    rows.setdefault(m[1], [c.strip() for c in re.split(r"(?<!\\)\|", m[2])])
-        return rows
-
-    def defaults(self):
-        """{C field: default} from set_value_default()."""
-        body = self.defs[self.defs.index("void set_value_default("):self.defs.index("void override_config(")]
-        out, colors = {}, {}
-        for m in re.finditer(r"config\.([\w.]+)(?:\[(\d)\])?\s*=\s*([^;]+);|"
-                             r"set_bezier_curve\(&config\.(\w+),([^;]+)\);", body):
-            field, index, value, curve, points = m.groups()
-            if curve:
-                out[curve] = ",".join(number(p) for p in points.split(","))
-            elif value.startswith("config."):  # struct copy
-                source = value[7:]
-                if source in out:
-                    out[field] = out[source]
-                out |= {field + k[len(source):]: v for k, v in out.items() if k.startswith(source + ".")}
-            elif index:
-                colors.setdefault(field, []).append(round(float(number(value)) * 255))
-                if len(colors[field]) == 4:
-                    out[field] = "0x" + "".join(f"{c:02x}" for c in colors[field])
-            else:
-                # An unknown constant leaves the default empty, which the tests report
-                out[field] = CONSTANTS.get(value) if value[0].isalpha() else number(value)
-        return out
-
-    def ranges(self):
-        body = self.defs[self.defs.index("void override_config("):]
-        return {m[1]: (float(number(m[2])), float(number(CONSTANTS_MAX.get(m[3], m[3])))) for m in re.finditer(
-            r"CLAMP_(?:INT|FLOAT)\(\s*config\.([\w.]+),\s*([-\d.f]+),\s*([\w.]+)\)", body)}
-
-
-CONSTANTS_MAX = {"tag_num_MAX": "31"}
-
-
-def value_type(name, code):
-    if name in CHOICES:
-        return "enum"
-    for mark, t in (("parse_color(", "color"), ("parse_animation_curve", "curve"),
-                    ("atof(", "float"), ("atoi(", "int")):
-        if mark in code:
-            return t
-    return "font" if name.endswith("font_desc") else "layouts" if name == "circle_layout" else "text"
-
-
-def options(src):
-    rows, defaults, ranges = src.tables(), src.defaults(), src.ranges()
-    lists = {"key_mode", "var", "monitor_rule", "tag_rule", "layer_rule", "window_rule",
-             "window_rule_once", "device_rule"}
-    out, missing = {}, []
-    for names, code in src.arms():
-        for name in names:
-            if name in lists:
-                continue
-            field = re.search(r"config->([\w.]+)", code)[1]
-            cells = rows.get(name, [])
-            documented = next((c.strip("` ") for c in cells[:-1] if re.fullmatch(r"`[^`]+`", c)
-                               and c not in ("`string`", "`int`")), None)
-            o = {"type": value_type(name, code), "desc": clean(cells[-1]) if cells else "",
-                 "default": defaults[field] if field in defaults else documented}
-            if name in CONFIRM:
-                o["confirm"] = True
-            low, high = SAFE.get(name) or RANGES.get(name) or ranges.get(field, (None, None))
-            if o["type"] == "enum":
-                o["choices"] = list(CHOICES[name].items())
-            elif (o["type"], low, high) == ("int", 0, 1):
-                o["type"] = "bool"
-            elif o["type"] in ("int", "float"):
-                if low is None:
-                    missing.append(name)
-                o |= {"min": low, "max": high}
-            out[name] = o
-    if missing:
-        sys.exit(f"no range found, add to RANGES: {', '.join(missing)}")
-    return out
 
 
 def pages(opts):
@@ -564,8 +439,7 @@ def pages(opts):
     if new := [n for n in opts if n not in placed]:
         print("new in Mango, add to PAGES:", ", ".join(new))
         for name in new:
-            opts[name]["label"] = name.replace("_", " ").capitalize()
-            opts[name]["desc"] = opts[name]["desc"] or "Not described in Mango's docs yet."
+            describe(name, opts[name])
         out.append({"title": "New", "icon": "starred-symbolic",
                     "sections": [{"title": "Not sorted yet", "note": "", "options": new}]})
     return out
@@ -591,7 +465,7 @@ def rules(src):
                 if name == "window_rule_once":  # the keyword itself, checked in the same branch
                     continue
                 desc = FIELD_DOCS.get(rule, {}).get(name) or clean(rows.get(name, [""])[-1])
-                kind = value_type(name, body)
+                kind = "enum" if name in CHOICES else value_type(name, body)
                 clamp = re.search(r"CLAMP_\w+\(\w+\(val\),\s*([-\d.f]+),\s*([\w.]+)\)", body)
                 f = fields[name] = {"type": kind, "label": name, "desc": desc or name.replace("_", " ").capitalize()}
                 if kind == "enum":
@@ -608,7 +482,7 @@ def rules(src):
 
 
 def actions(src):
-    code = src.read("src/config/binding_parse.c")
+    code = src.files["src/config/binding_parse.c"]
     known = set(re.findall(r'strcmp\(func_name, "(\w+)"', code))
     rows = src.tables("bindings/keys")
     out = {n: {"params": clean(c[0]).strip("-"), "desc": clean(c[-1])} for n, c in rows.items() if n in known}
@@ -623,19 +497,24 @@ def main():
         subprocess.run(["git", "-C", CLONE, "fetch", "-q", "--tags", "origin", "+refs/heads/*:refs/heads/*"], check=True)
     else:
         subprocess.run(["git", "clone", "-q", "--bare", UPSTREAM, CLONE], check=True)
-    if len(sys.argv) > 1:
-        rev = sys.argv[1]
-    else:  # "mango 0.19.22(release)" or, for git builds, "mango 0.19.1(b2ddb1a5)"
-        version, build = re.search(r"([\d.]+)\((\w+)\)", subprocess.run(
-            ["mango", "-v"], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT).stdout).groups()
-        rev = version if build == "release" else build
-    src = Source(CLONE, rev)
-    opts = options(src)
-    layouts = re.findall(r'^\t\{"[^"]*", \w+, "(\w+)"', src.read("src/layout/arrange.c"), re.M)
-    catalog = {"mango": {"version": src.tag, "commit": src.rev}, "pages": pages(opts), "options": opts,
+    rev = sys.argv[1] if len(sys.argv) > 1 else installed_mango()[1]
+    if not rev:
+        sys.exit("mango is not installed, so name a tag or commit")
+
+    def git(*args):
+        return subprocess.run(["git", "-C", CLONE, *args], check=True, stdout=subprocess.PIPE).stdout
+
+    commit = git("rev-parse", "--short=8", f"{rev}^{{commit}}").decode().strip()
+    tag = git("describe", "--tags", "--abbrev=0", commit).decode().strip()
+    src = Source(git("archive", "--prefix=mango/", commit))
+    opts = options(src, CHOICES, RANGES | SAFE, CONFIRM)
+    if missing := [n for n, o in opts.items() if o.get("min", 0) is None]:
+        sys.exit(f"no range found, add to RANGES: {', '.join(missing)}")
+    layouts = re.findall(r'^\t\{"[^"]*", \w+, "(\w+)"', src.files["src/layout/arrange.c"], re.M)
+    catalog = {"mango": {"version": tag, "commit": commit}, "pages": pages(opts), "options": opts,
                "layouts": layouts, "actions": actions(src), "rules": rules(src)}
     CATALOG.write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n")
-    print(f"catalog.json: Mango {src.tag} ({src.rev}), {len(opts)} options, "
+    print(f"catalog.json: Mango {tag} ({commit}), {len(opts)} options, "
           f"{len(catalog['actions'])} actions, {len(layouts)} layouts")
 
 

@@ -20,10 +20,15 @@ It shows every global option with a description, its default and the file that s
 - **Guardrails:** no invisible windows or zero key delay. Changes that could cut you off
   (keyboard layout, turning off the mouse) revert after 15 seconds unless you keep them.
 - **Reset:** one option, or all of them at once, with a backup in `~/.local/state/mango-settings`.
+- **Finds new options:** with a Mango newer than the version above, the app reads the options it
+  doesn't know yet from Mango's source code and shows them on a page "New". Nobody has checked their
+  values, so each change reverts after 15 seconds unless you keep it.
 - **Works with DankMaterialShell and Noctalia:** their generated files are read, never written.
 
 The option list is made for the Mango version above, also shown at the bottom left of the app.
 With another version the app should still work; Mango rejects options it doesn't know, and nothing is saved.
+To find new options, the app downloads Mango's source code (about 0.5 MB) from GitHub once per Mango version
+and keeps it in `~/.cache/mango-settings`. It does this only if your Mango is newer than the option list.
 
 Not covered yet: editing keybinds, rules, autostart and environment variables.
 Only the `.conf` format is supported, not `config.toml`.
@@ -60,7 +65,7 @@ tools/build-catalog.py [TAG_OR_COMMIT]     # update the option list, default: in
 
 `app/catalog.json` holds the options, generated from Mango's source and docs. Rebuild it after
 a Mango release. The script names options that are new or gone; page, label and safe range are
-set at the top of it.
+set at the top of it. `app/mango_source.py` reads the source, for the script and for the page "New".
 
 ## License
 
