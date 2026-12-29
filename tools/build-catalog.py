@@ -2,10 +2,10 @@
 """Rebuild catalog.json from Mango's source: every option with type, range,
 default and description, plus bind actions and rule fields.
 
-Usage: build-catalog.py [MANGO_GIT_DIR] [REVISION]
+Usage: build-catalog.py [TAG_OR_COMMIT]
 
-Defaults to yay's clone and the installed revision, so with mangowm-git from
-the AUR just run it without arguments after a Mango update. Options that are new in Mango land on the page
+Defaults to the installed Mango, so just run it after a Mango update. The source
+is cloned to ~/.cache/mango-settings and updated there. Options that are new in Mango land on the page
 "New"; give them a place and a label in PAGES below.
 """
 import json
@@ -14,6 +14,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+UPSTREAM = "https://github.com/mangowm/mango.git"
+CLONE = Path.home() / ".cache/mango-settings/mango.git"
 CATALOG = Path(__file__).resolve().parent.parent / "app/catalog.json"
 
 # "# page | icon", "## section | note", "option  Label", optionally "-- description"
@@ -189,6 +191,7 @@ animation_duration_close             Close
 animation_duration_move              Move
 animation_duration_tag               Switch tag
 animation_duration_focus             Change focus
+animation_duration_overview          Window overview
 animation_duration_workspace_overview_open Workspace overview opens
 animation_duration_workspace_overview_close Workspace overview closes
 animation_duration_workspace_overview_move Workspace overview moves
@@ -200,6 +203,7 @@ animation_curve_tag                  Switch tag
 animation_curve_focus                Change focus
 animation_curve_opacity_fade_in      Fade in
 animation_curve_opacity_fade_out     Fade out
+animation_curve_overview             Window overview
 animation_curve_workspace_overview_open Workspace overview opens
 animation_curve_workspace_overview_close Workspace overview closes
 animation_curve_workspace_overview_move Workspace overview moves
@@ -209,13 +213,13 @@ animation_curve_workspace_overview_move Workspace overview moves
 sloppy_focus                         Focus follows the mouse
 focus_on_activate                    Focus windows that ask for it
 warp_cursor                          Move pointer to the focused window
+cursor_open_warp                     Move pointer to new windows -- Center the pointer on a new window that gets focus. Needs the option above.
 focus_cross_monitor                  Directional focus crosses monitors
 focus_cross_tag                      Directional focus crosses tags
 focus_direction_only_zone_overlap    Only focus windows directly beside -- Directional focus skips windows that don't overlap the current one on the other axis.
 ## Moving and resizing
 exchange_cross_monitor               Move and swap across monitors
 drag_tile_to_tile                    Swap tiled windows by dragging
-drag_tile_small                      Shrink tiled windows while dragging
 enable_floating_snap                 Snap floating windows
 snap_distance                        Snap distance
 enable_border_resize                 Resize by dragging the border
@@ -380,7 +384,7 @@ SAFE = {
     "tab_bar_height": BAR, "group_bar_height": BAR, "title_message_bar_height": BAR,
     **{f"{prefix}gap_{side}_{axis}": GAP for prefix in ("", "special_")
        for side in ("inner", "outer") for axis in ("horizontal", "vertical")},
-    **{f"animation_duration_{what}": TIME for what in ("open", "close", "move", "tag", "focus")},
+    **{f"animation_duration_{what}": TIME for what in ("open", "close", "move", "tag", "focus", "overview")},
     **{f"animation_duration_workspace_overview_{what}": (1, 3000) for what in ("open", "close", "move")},
 }
 # These can take away the pointer, the keyboard or the picture, so the app
@@ -475,6 +479,8 @@ class Source:
                 out[curve] = ",".join(number(p) for p in points.split(","))
             elif value.startswith("config."):  # struct copy
                 source = value[7:]
+                if source in out:
+                    out[field] = out[source]
                 out |= {field + k[len(source):]: v for k, v in out.items() if k.startswith(source + ".")}
             elif index:
                 colors.setdefault(field, []).append(round(float(number(value)) * 255))
@@ -613,17 +619,23 @@ def actions(src):
 
 
 def main():
-    repo = sys.argv[1] if len(sys.argv) > 1 else Path.home() / ".cache/yay/mangowm-git/mangowm-git"
-    rev = sys.argv[2] if len(sys.argv) > 2 else re.search(
-        r"\((\w+)\)", subprocess.run(["mango", "-v"], text=True, stdout=subprocess.PIPE,
-                                     stderr=subprocess.STDOUT).stdout)[1]
-    src = Source(repo, rev)
+    if CLONE.exists():
+        subprocess.run(["git", "-C", CLONE, "fetch", "-q", "--tags", "origin", "+refs/heads/*:refs/heads/*"], check=True)
+    else:
+        subprocess.run(["git", "clone", "-q", "--bare", UPSTREAM, CLONE], check=True)
+    if len(sys.argv) > 1:
+        rev = sys.argv[1]
+    else:  # "mango 0.19.22(release)" or, for git builds, "mango 0.19.1(b2ddb1a5)"
+        version, build = re.search(r"([\d.]+)\((\w+)\)", subprocess.run(
+            ["mango", "-v"], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT).stdout).groups()
+        rev = version if build == "release" else build
+    src = Source(CLONE, rev)
     opts = options(src)
     layouts = re.findall(r'^\t\{"[^"]*", \w+, "(\w+)"', src.read("src/layout/arrange.c"), re.M)
-    catalog = {"mango": f"{src.tag} ({src.rev})", "pages": pages(opts), "options": opts,
+    catalog = {"mango": {"version": src.tag, "commit": src.rev}, "pages": pages(opts), "options": opts,
                "layouts": layouts, "actions": actions(src), "rules": rules(src)}
     CATALOG.write_text(json.dumps(catalog, indent=1, ensure_ascii=False) + "\n")
-    print(f"catalog.json: Mango {catalog['mango']}, {len(opts)} options, "
+    print(f"catalog.json: Mango {src.tag} ({src.rev}), {len(opts)} options, "
           f"{len(catalog['actions'])} actions, {len(layouts)} layouts")
 
 

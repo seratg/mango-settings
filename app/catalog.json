@@ -1,5 +1,8 @@
 {
- "mango": "0.19.1 (b2ddb1a5)",
+ "mango": {
+  "version": "0.19.22",
+  "commit": "726a4077"
+ },
  "pages": [
   {
    "title": "Layout",
@@ -283,6 +286,7 @@
       "animation_duration_move",
       "animation_duration_tag",
       "animation_duration_focus",
+      "animation_duration_overview",
       "animation_duration_workspace_overview_open",
       "animation_duration_workspace_overview_close",
       "animation_duration_workspace_overview_move"
@@ -299,6 +303,7 @@
       "animation_curve_focus",
       "animation_curve_opacity_fade_in",
       "animation_curve_opacity_fade_out",
+      "animation_curve_overview",
       "animation_curve_workspace_overview_open",
       "animation_curve_workspace_overview_close",
       "animation_curve_workspace_overview_move"
@@ -317,6 +322,7 @@
       "sloppy_focus",
       "focus_on_activate",
       "warp_cursor",
+      "cursor_open_warp",
       "focus_cross_monitor",
       "focus_cross_tag",
       "focus_direction_only_zone_overlap"
@@ -328,7 +334,6 @@
      "options": [
       "exchange_cross_monitor",
       "drag_tile_to_tile",
-      "drag_tile_small",
       "enable_floating_snap",
       "snap_distance",
       "enable_border_resize",
@@ -728,6 +733,14 @@
    "max": 3000,
    "label": "Switch tag"
   },
+  "animation_duration_overview": {
+   "type": "int",
+   "desc": "Overview enter and exit animation duration (ms)",
+   "default": "300",
+   "min": 0,
+   "max": 3000,
+   "label": "Window overview"
+  },
   "animation_duration_close": {
    "type": "int",
    "desc": "Close animation duration (ms)",
@@ -785,6 +798,12 @@
    "desc": "Tag animation curve",
    "default": "0.46,1,0.29,0.99",
    "label": "Switch tag"
+  },
+  "animation_curve_overview": {
+   "type": "curve",
+   "desc": "Overview enter and exit animation curve",
+   "default": "0.46,1,0.29,0.99",
+   "label": "Window overview"
   },
   "animation_curve_close": {
    "type": "curve",
@@ -1206,12 +1225,6 @@
    "default": "1",
    "label": "Swap tiled windows by dragging"
   },
-  "drag_tile_small": {
-   "type": "bool",
-   "desc": "Allow dragging a tiled window temporarily to small size.",
-   "default": "1",
-   "label": "Shrink tiled windows while dragging"
-  },
   "swipe_min_threshold": {
    "type": "int",
    "desc": "Minimum swipe threshold when use gesture.",
@@ -1236,7 +1249,7 @@
   },
   "gesture_swipe_cancel_ratio": {
    "type": "float",
-   "desc": "Releasing after the last page was dragged past this fraction commits it; below it, the transition animates back.",
+   "desc": "Release after dragging or pinching past this fraction of a transition to commit it; below it, the transition animates back.",
    "default": "0.5",
    "min": 0.05,
    "max": 0.95,
@@ -1658,6 +1671,12 @@
    "desc": "Warp the cursor to the center of the window when focus changes via keyboard.",
    "default": "1",
    "label": "Move pointer to the focused window"
+  },
+  "cursor_open_warp": {
+   "type": "bool",
+   "desc": "Center the pointer on a new window that gets focus. Needs the option above.",
+   "default": "0",
+   "label": "Move pointer to new windows"
   },
   "drag_corner": {
    "type": "enum",
@@ -2779,8 +2798,8 @@
    "desc": "Focus window in direction; otherwise jump to the nearest adjacent tag that has clients, falling back to the next/previous tag if none."
   },
   "focusstack": {
-   "params": "Next/prev",
-   "desc": "Cycle focus within the stack."
+   "params": "Next/prev/stack_next/stack_prev",
+   "desc": "Cycle focus within the stack. stack_next and stack_prev traverse in the same order while skipping master windows, for use in master-stack layouts."
   },
   "overcircle": {
    "params": "Next/prev/current_next/current_prev",
@@ -2995,8 +3014,8 @@
    "desc": "Leave the draggable workspace overview."
   },
   "togglejump": {
-   "params": "",
-   "desc": "Toggle overview with jump mode."
+   "params": "[1]",
+   "desc": "Toggle overview with jump mode. Passing 1 only shows the current tagset's windows in the overview."
   },
   "create_virtual_output": {
    "params": "",
@@ -3319,7 +3338,7 @@
    "shield_when_capture": {
     "type": "int",
     "label": "shield_when_capture",
-    "desc": "Shield window when captured",
+    "desc": "Deny window-capture requests and cover the window with an input-visible black shield while any capture session is active",
     "min": -99999.0,
     "max": 99999.0
    },
@@ -3446,6 +3465,13 @@
     "type": "int",
     "label": "is_fullscreen",
     "desc": "Force fullscreen state",
+    "min": -99999.0,
+    "max": 99999.0
+   },
+   "is_maximized": {
+    "type": "int",
+    "label": "is_maximized",
+    "desc": "Force maximized state; fullscreen takes precedence",
     "min": -99999.0,
     "max": 99999.0
    },
@@ -3693,7 +3719,7 @@
    "shield_when_capture": {
     "type": "int",
     "label": "shield_when_capture",
-    "desc": "Shield window when captured",
+    "desc": "Deny window-capture requests and cover the window with an input-visible black shield while any capture session is active",
     "min": -99999.0,
     "max": 99999.0
    },
@@ -3823,6 +3849,13 @@
     "min": -99999.0,
     "max": 99999.0
    },
+   "is_maximized": {
+    "type": "int",
+    "label": "is_maximized",
+    "desc": "Force maximized state; fullscreen takes precedence",
+    "min": -99999.0,
+    "max": 99999.0
+   },
    "is_fake_fullscreen": {
     "type": "int",
     "label": "is_fake_fullscreen",
@@ -3891,7 +3924,7 @@
    "shield_when_capture": {
     "type": "bool",
     "label": "shield_when_capture",
-    "desc": "Shield layer when captured.(it is better to combination with no_animation:1)"
+    "desc": "Cover this layer with an input-visible black shield while any capture session is active"
    },
    "no_blur": {
     "type": "bool",

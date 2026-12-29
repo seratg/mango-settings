@@ -23,6 +23,17 @@ LISTS = (*INPUT_BINDS, *RULES, "env", "exec", "exec_once", "var")
 NOT_SETTINGS = (*LISTS, "source", "source_optional", "key_mode")
 
 
+def installed_mango():
+    """Version of the installed Mango such as "0.19.22", or None."""
+    try:
+        out = subprocess.run(["mango", "-v"], text=True, timeout=5,
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    found = re.search(r"\d+(\.\d+)+", out)
+    return found and found[0]
+
+
 class ConfigError(Exception):
     """The change is not valid."""
 

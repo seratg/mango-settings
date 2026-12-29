@@ -19,6 +19,11 @@ sys.dont_write_bytecode = True
 import mango_conf  # noqa: E402
 from mango_conf import Config, ConfigError, Overridden, Stale  # noqa: E402
 
+CATALOG = json.loads((APP / "catalog.json").read_text())
+# The option list belongs to one Mango version; others may know more or fewer options
+SAME_MANGO = unittest.skipUnless(mango_conf.installed_mango() == CATALOG["mango"]["version"],
+                                 f"needs Mango {CATALOG['mango']['version']}")
+
 GAPS = ["gap_inner_horizontal", "gap_inner_vertical", "smart_gaps"]
 
 
@@ -283,12 +288,15 @@ class Applying(Files):
 class Catalog(Files):
     @classmethod
     def setUpClass(cls):
-        cls.catalog = json.loads((APP / "catalog.json").read_text())
+        cls.catalog = CATALOG
         cls.options = cls.catalog["options"]
 
     def test_every_option_is_on_exactly_one_page(self):
         shown = [k for p in self.catalog["pages"] for s in p["sections"] for k in s["options"]]
         self.assertEqual(sorted(shown), sorted(self.options))
+
+    def test_no_option_is_left_unsorted(self):
+        self.assertNotIn("New", [p["title"] for p in self.catalog["pages"]])
 
     def test_every_option_is_explained(self):
         for key, o in self.options.items():
@@ -329,18 +337,19 @@ class Catalog(Files):
         for key, value in {"urgent_color": "0xad401fff", "drop_color": "0x8fba7c55",
                            "title_message_bar_decorate_fg_color": "0xc0caf5ff",
                            "blur_params_noise": "0.02", "hotarea_corner": "2",
-                           "animation_curve_move": "0.46,1,0.29,0.99"}.items():
+                           "animation_curve_move": "0.46,1,0.29,0.99",
+                           "animation_curve_overview": "0.46,1,0.29,0.99"}.items():
             with self.subTest(key):
                 self.assertEqual(self.options[key]["default"], value)
 
-    @unittest.skipUnless(shutil.which("mango"), "mango not installed")
+    @SAME_MANGO
     def test_installed_mango_accepts_every_option(self):
         sample = {"text": "x", "font": "monospace 10", "layouts": "tile", "enum": None}
         lines = [f'{k}={o.get("default") or sample.get(o["type"]) or o["choices"][0][0]}'
                  for k, o in self.options.items() if not k.startswith("xkb_")]
         self.assertEqual(self.write(config="\n".join(lines) + "\n")._problems(), [])
 
-    @unittest.skipUnless(shutil.which("mango"), "mango not installed")
+    @SAME_MANGO
     def test_installed_mango_accepts_every_rule_field(self):
         base = {"monitor_rule": "name:X", "tag_rule": "id:1", "device_rule": "type:trackpad"}
         size = ",width:1,height:1,refresh:1"
@@ -356,14 +365,14 @@ class Catalog(Files):
                 with self.subTest(rule=rule, field=name):
                     self.assertEqual(self.write(config=f"{rule}={line}\n")._problems(), [])
 
-    @unittest.skipUnless(shutil.which("mango"), "mango not installed")
+    @SAME_MANGO
     def test_installed_mango_knows_every_bind_action(self):
         for name in self.catalog["actions"]:
             with self.subTest(name):
                 cfg = self.write(config=f"bind=SUPER,a,{name},1,1,1\n")
                 self.assertNotIn("Unknown dispatch", "".join(cfg._problems()))
 
-    @unittest.skipUnless(Path("/etc/mango/config.conf").exists(), "no default config")
+    @SAME_MANGO
     def test_covers_everything_in_mangos_default_config(self):
         for e in Config.load("/etc/mango/config.conf").entries:
             k = mango_conf.kind(e.key)

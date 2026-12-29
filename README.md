@@ -12,7 +12,11 @@ It shows every global option with a description, its default and the file that s
   Each change can be undone.
 - **Guardrails:** no invisible windows or zero key delay. Changes that could cut you off
   (keyboard layout, turning off the mouse) revert after 15 seconds unless you keep them.
+- **Reset:** one option, or all of them at once, with a backup in `~/.local/state/mango-settings`.
 - **Works with DankMaterialShell and Noctalia:** their generated files are read, never written.
+
+The option list matches one Mango release, shown at the bottom left (now 0.19.22). With another
+version the app still works; Mango rejects options it doesn't know, and nothing is saved.
 
 Not covered yet: editing keybinds, rules, autostart and environment variables.
 Only the `.conf` format is supported, not `config.toml`.
@@ -32,7 +36,7 @@ To remove it, run `sudo pacman -R mango-settings-git`.
 
 ### Other distributions
 
-Needs Mango 0.18 or newer, Python 3.11 or newer, PyGObject, GTK 4 and libadwaita 1.6 or newer.
+Needs Mango, Python 3.11 or newer, PyGObject, GTK 4 and libadwaita 1.6 or newer.
 
 ```bash
 sudo make install      # or: make install PREFIX=~/.local
@@ -43,7 +47,7 @@ sudo make install      # or: make install PREFIX=~/.local
 ```bash
 app/mango-settings [path/to/config.conf]   # run without installing
 make test                                  # needs mango for the full set
-tools/build-catalog.py [MANGO_GIT_DIR] [REVISION]
+tools/build-catalog.py [TAG_OR_COMMIT]     # update the option list, default: installed Mango
 ```
 
 `app/catalog.json` holds the options, generated from Mango's source and docs. Rebuild it after
